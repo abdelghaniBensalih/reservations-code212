@@ -11,6 +11,9 @@
     <flyway.version>10.20.1</flyway.version>
     <postgresql.version>42.7.5</postgresql.version>
     <testcontainers.version>1.21.4</testcontainers.version>
+    <pact.version>4.6.17</pact.version>
+    <jackson.version>2.18.2</jackson.version>
+    <pact.provider.omitCommit>false</pact.provider.omitCommit>
   </properties>
   <dependencies>
     <dependency>
@@ -27,6 +30,11 @@
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
       <version>${postgresql.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -46,6 +54,18 @@
       <version>${testcontainers.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>au.com.dius.pact.consumer</groupId>
+      <artifactId>junit5</artifactId>
+      <version>${pact.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>au.com.dius.pact.provider</groupId>
+      <artifactId>junit5</artifactId>
+      <version>${pact.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
   <build>
     <plugins>
@@ -61,6 +81,24 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>3.5.2</version>
+        <configuration>
+          <systemPropertyVariables>
+            <pact.provider.omitCommit>${pact.provider.omitCommit}</pact.provider.omitCommit>
+          </systemPropertyVariables>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
         <version>3.4.2</version>
         <configuration>
@@ -69,4 +107,12 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>pact-missing-commit</id>
+      <properties>
+        <pact.provider.omitCommit>true</pact.provider.omitCommit>
+      </properties>
+    </profile>
+  </profiles>
 </project>

@@ -32,3 +32,9 @@ Le dépôt `JdbcSubmissionRepository` conserve chaque soumission sous la clé un
 Flyway applique les migrations depuis `src/main/resources/db/migration`. Les tests du dépôt démarrent un PostgreSQL éphémère avec Testcontainers ; l'agent Jenkins doit donc avoir accès à Docker. `mvn -B clean verify` lance ces tests avec Surefire, et Jenkins publie leurs rapports XML même si la vérification échoue.
 
 Pour démontrer le blocage CI demandé, introduisez temporairement une erreur SQL dans la migration, lancez le job et vérifiez son échec dans l'étape « Tests et migration PostgreSQL ». Rétablissez ensuite la migration et relancez le même job : les tests doivent passer avant qu'une étape de livraison puisse être exécutée.
+
+## Contrat du résultat de build
+
+`BuildResultClient` consomme `GET /build-result?commit=<sha>&buildNumber=<n>`, dont la réponse contient `commit`, `buildNumber` et `passed`. Le test consommateur génère le contrat dans `target/pacts`; `BuildResultProviderIT` démarre un fournisseur HTTP local et Failsafe vérifie ce contrat pendant `mvn -B clean verify`.
+
+Dans Jenkins, laissez `SIMULATE_MISSING_COMMIT` décoché pour le cas vert. Cochez-le pour omettre volontairement `commit` du fournisseur : la vérification Pact échoue, le job devient rouge et l'étape de promotion simulée n'est pas exécutée. Décochez-le et relancez le job pour rétablir le fournisseur conforme. Le test métier `rejectsBuildResultForAnotherCommit` reste distinct et vérifie le refus d'un SHA différent de celui de la soumission.
