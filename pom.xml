@@ -13,6 +13,7 @@
     <testcontainers.version>1.21.4</testcontainers.version>
     <pact.version>4.6.17</pact.version>
     <jackson.version>2.18.2</jackson.version>
+    <cyclonedx.version>2.9.1</cyclonedx.version>
     <pact.provider.omitCommit>false</pact.provider.omitCommit>
   </properties>
   <dependencies>
@@ -104,6 +105,30 @@
         <configuration>
           <archive><manifest><mainClass>ma.uca.code212.Application</mainClass></manifest></archive>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>${cyclonedx.version}</version>
+        <configuration>
+          <projectType>application</projectType>
+          <schemaVersion>1.6</schemaVersion>
+          <outputFormat>json</outputFormat>
+          <outputName>bom</outputName>
+          <includeCompileScope>true</includeCompileScope>
+          <includeRuntimeScope>true</includeRuntimeScope>
+          <includeProvidedScope>false</includeProvidedScope>
+          <includeSystemScope>false</includeSystemScope>
+          <includeTestScope>false</includeTestScope>
+        </configuration>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>makeBom</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>

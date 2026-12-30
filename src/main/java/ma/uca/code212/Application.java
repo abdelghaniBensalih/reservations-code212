@@ -17,7 +17,8 @@ public final class Application {
         var debut = LocalDateTime.of(2026, 12, 15, 9, 0);
         service.reserver("CAM-01", "Equipe demo", debut, debut.plusHours(1));
 
-        var serveur = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        String bindAddress = System.getenv().getOrDefault("SERVER_ADDRESS", "127.0.0.1");
+        var serveur = HttpServer.create(new InetSocketAddress(bindAddress, port), 0);
         serveur.createContext("/health", exchange -> repondre(exchange, "/health", "ok\n"));
         serveur.createContext("/materiels", exchange -> {
             var catalogue = service.catalogue().entrySet().stream()

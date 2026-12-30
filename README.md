@@ -38,3 +38,11 @@ Pour démontrer le blocage CI demandé, introduisez temporairement une erreur SQ
 `BuildResultClient` consomme `GET /build-result?commit=<sha>&buildNumber=<n>`, dont la réponse contient `commit`, `buildNumber` et `passed`. Le test consommateur génère le contrat dans `target/pacts`; `BuildResultProviderIT` démarre un fournisseur HTTP local et Failsafe vérifie ce contrat pendant `mvn -B clean verify`.
 
 Dans Jenkins, laissez `SIMULATE_MISSING_COMMIT` décoché pour le cas vert. Cochez-le pour omettre volontairement `commit` du fournisseur : la vérification Pact échoue, le job devient rouge et l'étape de promotion simulée n'est pas exécutée. Décochez-le et relancez le job pour rétablir le fournisseur conforme. Le test métier `rejectsBuildResultForAnotherCommit` reste distinct et vérifie le refus d'un SHA différent de celui de la soumission.
+
+## Image, SBOM et provenance
+
+Après `mvn -B clean verify`, le plugin CycloneDX produit `target/bom.json`. Son périmètre est le graphe des dépendances Maven de compilation et d'exécution du projet/JAR ; les dépendances de test et les paquets du système de base de l'image Docker ne sont pas inclus.
+
+Le `Dockerfile` construit l'image locale `code212/reservations:<commit>`. Comme aucun registre OCI n'est configuré pour cette variante, `target/provenance.json` lie le SHA Git, le numéro de build Jenkins, l'identifiant de contenu Docker local (`docker-image-id`) et le SHA-256 du SBOM. Cet identifiant local n'est pas un digest de manifeste OCI publié. Jenkins archive le manifeste et le SBOM. Pour tester le refus d'une image différente, cochez `SIMULATE_DIFFERENT_IMAGE` : le job construit une image avec un ID distinct, la comparaison échoue et la promotion simulée est ignorée.
+
+L'application écoute par défaut sur `127.0.0.1`; le conteneur utilise `SERVER_ADDRESS=0.0.0.0` afin que son port 8080 soit accessible via Docker.
