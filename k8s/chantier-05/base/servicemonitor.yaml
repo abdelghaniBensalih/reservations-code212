@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: reservations-metrics
+  labels:
+    app.kubernetes.io/name: reservations
+    app.kubernetes.io/part-of: code212
+    # Required by kube-prometheus-stack Prometheus serviceMonitorSelector
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: reservations
+      app.kubernetes.io/role: metrics
+  podTargetLabels:
+    - rollouts-pod-template-hash
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 10s
+      scrapeTimeout: 5s
