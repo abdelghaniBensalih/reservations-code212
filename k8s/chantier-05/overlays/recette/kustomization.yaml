@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: reservations-recette
+
+resources:
+  - namespace.yaml
+  - ../../base
+
+labels:
+  - includeSelectors: false
+    pairs:
+      app.kubernetes.io/env: recette
+
+# Real immutable OCI manifest digest pushed to Minikube's local registry (localhost:5000).
+# Initial baseline: V2 (healthy, artificialLatencyMs=0).
+# V3 healthy digest:  sha256:82b4c761829aa346a5105db430e2c1c94f13c9a281dd50f4d7491e4d39994e80
+# V3 degraded digest: sha256:ac5d385f311d8371fb12ca676df716c3406a3d1a9465fc576b1c732b44656470
+images:
+  - name: reservations-canary-image
+    newName: localhost:5000/code212/reservations
+    digest: sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b

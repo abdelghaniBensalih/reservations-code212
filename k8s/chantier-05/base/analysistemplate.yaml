@@ -1,0 +1,48 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: reservations-canary-latency
+  labels:
+    app.kubernetes.io/name: reservations
+    app.kubernetes.io/part-of: code212
+spec:
+  args:
+    - name: pod-hash
+  metrics:
+    - name: candidate-min-requests
+      initialDelay: 2m
+      count: 1
+      interval: 30s
+      inconclusiveLimit: 0
+      # Evaluates only the candidate ReplicaSet (rollouts-pod-template-hash) on business routes.
+      # Fewer than 20 requests or missing data yields Inconclusive (neither success nor latency failure).
+      successCondition: len(result) > 0 && result[0] >= 20
+      failureCondition: "false"
+      provider:
+        prometheus:
+          address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            sum(increase(code212_http_requests_total{namespace="reservations-recette",rollouts_pod_template_hash="{{args.pod-hash}}",route=~"/materiels|/reservations"}[2m]))
+    - name: candidate-avg-latency-seconds
+      initialDelay: 2m
+      count: 1
+      interval: 30s
+      failureLimit: 0
+      inconclusiveLimit: 0
+      # Average latency threshold: 500 ms (0.5 s).
+      # Guarded by >= 20 candidate requests so insufficient traffic yields Inconclusive (empty vector).
+      successCondition: len(result) > 0 && result[0] <= 0.5
+      failureCondition: len(result) > 0 && result[0] > 0.5
+      provider:
+        prometheus:
+          address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            (
+              sum(increase(code212_http_request_duration_seconds_sum{namespace="reservations-recette",rollouts_pod_template_hash="{{args.pod-hash}}",route=~"/materiels|/reservations"}[2m]))
+              /
+              sum(increase(code212_http_request_duration_seconds_count{namespace="reservations-recette",rollouts_pod_template_hash="{{args.pod-hash}}",route=~"/materiels|/reservations"}[2m]))
+            )
+            and
+            (
+              sum(increase(code212_http_requests_total{namespace="reservations-recette",rollouts_pod_template_hash="{{args.pod-hash}}",route=~"/materiels|/reservations"}[2m])) >= 20
+            )

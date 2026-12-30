@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: reservations-recette-chantier-05
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/abdelghaniBensalih/reservations-code212.git
+    # Tracks main once merged. For pre-merge testing, switch to
+    # feature/chantier-05-progressive-delivery.
+    targetRevision: feature/chantier-05-progressive-delivery
+    path: k8s/chantier-05/overlays/recette
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: reservations-recette
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+  ignoreDifferences:
+    - group: argoproj.io
+      kind: Rollout
+      jsonPointers:
+        - /spec/replicas
+    - group: ""
+      kind: Service
+      name: reservations-stable
+      jsonPointers:
+        - /spec/selector/rollouts-pod-template-hash
+    - group: ""
+      kind: Service
+      name: reservations-canary
+      jsonPointers:
+        - /spec/selector/rollouts-pod-template-hash
