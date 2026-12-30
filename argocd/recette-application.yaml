@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: reservations-recette
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/abdelghaniBensalih/reservations-code212.git
+    # Tracks main once merged. For pre-merge testing, temporarily switch to
+    # feature/chantier-04-gitops (do not store credentials in Git).
+    targetRevision: main
+    path: k8s/overlays/recette
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: reservations-recette
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
