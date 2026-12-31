@@ -1,0 +1,3988 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "argoproj.io/v1alpha1",
+            "kind": "Rollout",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Rollout\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/env\":\"recette\",\"app.kubernetes.io/name\":\"reservations\",\"app.kubernetes.io/part-of\":\"code212\"},\"name\":\"reservations\",\"namespace\":\"reservations-recette\"},\"spec\":{\"replicas\":1,\"revisionHistoryLimit\":5,\"selector\":{\"matchLabels\":{\"app.kubernetes.io/name\":\"reservations\"}},\"strategy\":{\"canary\":{\"canaryService\":\"reservations-canary\",\"stableService\":\"reservations-stable\",\"steps\":[{\"setWeight\":10},{\"analysis\":{\"args\":[{\"name\":\"pod-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"reservations-canary-latency\"}]}},{\"setWeight\":50},{\"pause\":{\"duration\":\"10s\"}},{\"setWeight\":100}],\"trafficRouting\":{\"nginx\":{\"stableIngress\":\"reservations-ingress\"}}}},\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/name\":\"reservations\",\"app.kubernetes.io/part-of\":\"code212\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"SERVER_ADDRESS\",\"value\":\"0.0.0.0\"},{\"name\":\"SERVER_PORT\",\"value\":\"8080\"}],\"image\":\"localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/health\",\"port\":\"http\"},\"initialDelaySeconds\":15,\"periodSeconds\":10,\"successThreshold\":1,\"timeoutSeconds\":2},\"name\":\"reservations\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\",\"protocol\":\"TCP\"}],\"readinessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/health\",\"port\":\"http\"},\"initialDelaySeconds\":5,\"periodSeconds\":5,\"successThreshold\":1,\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"384Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]}}}]}}}}\n",
+                    "rollout.argoproj.io/revision": "4"
+                },
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "generation": 4,
+                "labels": {
+                    "app.kubernetes.io/env": "recette",
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212"
+                },
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "9956",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "spec": {
+                "replicas": 1,
+                "revisionHistoryLimit": 5,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/name": "reservations"
+                    }
+                },
+                "strategy": {
+                    "canary": {
+                        "canaryService": "reservations-canary",
+                        "stableService": "reservations-stable",
+                        "steps": [
+                            {
+                                "setWeight": 10
+                            },
+                            {
+                                "analysis": {
+                                    "args": [
+                                        {
+                                            "name": "pod-hash",
+                                            "valueFrom": {
+                                                "podTemplateHashValue": "Latest"
+                                            }
+                                        }
+                                    ],
+                                    "templates": [
+                                        {
+                                            "templateName": "reservations-canary-latency"
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "setWeight": 50
+                            },
+                            {
+                                "pause": {
+                                    "duration": "10s"
+                                }
+                            },
+                            {
+                                "setWeight": 100
+                            }
+                        ],
+                        "trafficRouting": {
+                            "nginx": {
+                                "stableIngress": "reservations-ingress"
+                            }
+                        }
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/name": "reservations",
+                            "app.kubernetes.io/part-of": "code212"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "SERVER_ADDRESS",
+                                        "value": "0.0.0.0"
+                                    },
+                                    {
+                                        "name": "SERVER_PORT",
+                                        "value": "8080"
+                                    }
+                                ],
+                                "image": "localhost:5000/code212/reservations@sha256:ac5d385f311d8371fb12ca676df716c3406a3d1a9465fc576b1c732b44656470",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http"
+                                    },
+                                    "initialDelaySeconds": 15,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "name": "reservations",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http"
+                                    },
+                                    "initialDelaySeconds": 5,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "384Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "HPAReplicas": 1,
+                "abort": true,
+                "abortedAt": "2026-12-30T23:17:19Z",
+                "availableReplicas": 1,
+                "blueGreen": {},
+                "canary": {
+                    "weights": {
+                        "canary": {
+                            "podTemplateHash": "6b67dfbc5",
+                            "serviceName": "reservations-canary",
+                            "weight": 0
+                        },
+                        "stable": {
+                            "podTemplateHash": "74d5c4f75d",
+                            "serviceName": "reservations-stable",
+                            "weight": 100
+                        }
+                    }
+                },
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T23:10:43Z",
+                        "lastUpdateTime": "2026-12-30T23:10:43Z",
+                        "message": "Rollout has minimum availability",
+                        "reason": "AvailableReason",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T23:14:18Z",
+                        "lastUpdateTime": "2026-12-30T23:14:18Z",
+                        "message": "Rollout is paused",
+                        "reason": "RolloutPaused",
+                        "status": "False",
+                        "type": "Paused"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T23:15:03Z",
+                        "lastUpdateTime": "2026-12-30T23:15:03Z",
+                        "message": "Rollout is not healthy",
+                        "reason": "RolloutHealthy",
+                        "status": "False",
+                        "type": "Healthy"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T23:15:11Z",
+                        "lastUpdateTime": "2026-12-30T23:15:11Z",
+                        "message": "RolloutCompleted",
+                        "reason": "RolloutCompleted",
+                        "status": "False",
+                        "type": "Completed"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T23:17:19Z",
+                        "lastUpdateTime": "2026-12-30T23:17:19Z",
+                        "message": "Rollout aborted update to revision 4: Step-based analysis phase error/failed: Metric \"candidate-avg-latency-seconds\" assessed Failed due to failed (1) \u003e failureLimit (0)",
+                        "reason": "RolloutAborted",
+                        "status": "False",
+                        "type": "Progressing"
+                    }
+                ],
+                "currentPodHash": "6b67dfbc5",
+                "currentStepHash": "78db5b4549",
+                "currentStepIndex": 0,
+                "duration": {
+                    "completionStatus": "Aborted",
+                    "finishedAt": "2026-12-30T23:17:19Z",
+                    "rolloutStartedAt": "2026-12-30T23:15:11Z"
+                },
+                "message": "RolloutAborted: Rollout aborted update to revision 4: Step-based analysis phase error/failed: Metric \"candidate-avg-latency-seconds\" assessed Failed due to failed (1) \u003e failureLimit (0)",
+                "observedGeneration": "4",
+                "phase": "Degraded",
+                "readyReplicas": 1,
+                "replicas": 1,
+                "selector": "app.kubernetes.io/name=reservations",
+                "stableRS": "74d5c4f75d"
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/desired-replicas": "1",
+                    "rollout.argoproj.io/revision": "4",
+                    "scale-down-deadline": "2026-12-30T23:17:49Z"
+                },
+                "creationTimestamp": "2026-12-30T23:15:11Z",
+                "generation": 3,
+                "labels": {
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212",
+                    "rollouts-pod-template-hash": "6b67dfbc5"
+                },
+                "name": "reservations-6b67dfbc5",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "reservations",
+                        "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+                    }
+                ],
+                "resourceVersion": "9966",
+                "uid": "ab831974-e0b7-43a4-b9ef-e255909bf799"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/name": "reservations",
+                        "rollouts-pod-template-hash": "6b67dfbc5"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/name": "reservations",
+                            "app.kubernetes.io/part-of": "code212",
+                            "rollouts-pod-template-hash": "6b67dfbc5"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "SERVER_ADDRESS",
+                                        "value": "0.0.0.0"
+                                    },
+                                    {
+                                        "name": "SERVER_PORT",
+                                        "value": "8080"
+                                    }
+                                ],
+                                "image": "localhost:5000/code212/reservations@sha256:ac5d385f311d8371fb12ca676df716c3406a3d1a9465fc576b1c732b44656470",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 15,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "name": "reservations",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 5,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "384Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 3,
+                "replicas": 0,
+                "terminatingReplicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/desired-replicas": "1",
+                    "rollout.argoproj.io/revision": "3",
+                    "rollout.argoproj.io/revision-history": "1"
+                },
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "generation": 4,
+                "labels": {
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212",
+                    "rollouts-pod-template-hash": "74d5c4f75d"
+                },
+                "name": "reservations-74d5c4f75d",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "reservations",
+                        "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+                    }
+                ],
+                "resourceVersion": "11104",
+                "uid": "d256c502-b50e-4e9b-bda1-ac756301cf35"
+            },
+            "spec": {
+                "replicas": 1,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/name": "reservations",
+                        "rollouts-pod-template-hash": "74d5c4f75d"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/name": "reservations",
+                            "app.kubernetes.io/part-of": "code212",
+                            "rollouts-pod-template-hash": "74d5c4f75d"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "SERVER_ADDRESS",
+                                        "value": "0.0.0.0"
+                                    },
+                                    {
+                                        "name": "SERVER_PORT",
+                                        "value": "8080"
+                                    }
+                                ],
+                                "image": "localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 15,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "name": "reservations",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 5,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "384Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "fullyLabeledReplicas": 1,
+                "observedGeneration": 4,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/desired-replicas": "1",
+                    "rollout.argoproj.io/revision": "2"
+                },
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "generation": 3,
+                "labels": {
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212",
+                    "rollouts-pod-template-hash": "7b9ccfcdc8"
+                },
+                "name": "reservations-7b9ccfcdc8",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "reservations",
+                        "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+                    }
+                ],
+                "resourceVersion": "7219",
+                "uid": "4ccaa526-e5a4-472e-8dcc-195247cedd75"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/name": "reservations",
+                        "rollouts-pod-template-hash": "7b9ccfcdc8"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/name": "reservations",
+                            "app.kubernetes.io/part-of": "code212",
+                            "rollouts-pod-template-hash": "7b9ccfcdc8"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "SERVER_ADDRESS",
+                                        "value": "0.0.0.0"
+                                    },
+                                    {
+                                        "name": "SERVER_PORT",
+                                        "value": "8080"
+                                    }
+                                ],
+                                "image": "localhost:5000/code212/reservations@sha256:82b4c761829aa346a5105db430e2c1c94f13c9a281dd50f4d7491e4d39994e80",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 15,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "name": "reservations",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 5,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "384Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 3,
+                "replicas": 0,
+                "terminatingReplicas": 0
+            }
+        },
+        {
+            "apiVersion": "argoproj.io/v1alpha1",
+            "kind": "AnalysisRun",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/revision": "4"
+                },
+                "creationTimestamp": "2026-12-30T23:15:19Z",
+                "generation": 3,
+                "labels": {
+                    "app.kubernetes.io/name": "reservations",
+                    "rollout-type": "Step",
+                    "rollouts-pod-template-hash": "6b67dfbc5",
+                    "step-index": "1"
+                },
+                "name": "reservations-6b67dfbc5-4-1",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "reservations",
+                        "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+                    }
+                ],
+                "resourceVersion": "7373",
+                "uid": "6e9b8fc2-1db6-44e0-ae8b-bdb260168696"
+            },
+            "spec": {
+                "args": [
+                    {
+                        "name": "pod-hash",
+                        "value": "6b67dfbc5"
+                    }
+                ],
+                "metrics": [
+                    {
+                        "count": 1,
+                        "failureCondition": "false",
+                        "inconclusiveLimit": 0,
+                        "initialDelay": "2m",
+                        "interval": "30s",
+                        "name": "candidate-min-requests",
+                        "provider": {
+                            "prometheus": {
+                                "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                                "authentication": {
+                                    "basicAuth": {},
+                                    "oauth2": {},
+                                    "sigv4": {}
+                                },
+                                "query": "sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n"
+                            }
+                        },
+                        "successCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003e= 20"
+                    },
+                    {
+                        "count": 1,
+                        "failureCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003e 0.5",
+                        "failureLimit": 0,
+                        "inconclusiveLimit": 0,
+                        "initialDelay": "2m",
+                        "interval": "30s",
+                        "name": "candidate-avg-latency-seconds",
+                        "provider": {
+                            "prometheus": {
+                                "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                                "authentication": {
+                                    "basicAuth": {},
+                                    "oauth2": {},
+                                    "sigv4": {}
+                                },
+                                "query": "(\n  sum(increase(code212_http_request_duration_seconds_sum{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n  /\n  sum(increase(code212_http_request_duration_seconds_count{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n)\nand\n(\n  sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m])) \u003e= 20\n)\n"
+                            }
+                        },
+                        "successCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003c= 0.5"
+                    }
+                ]
+            },
+            "status": {
+                "completedAt": "2026-12-30T23:17:19Z",
+                "dryRunSummary": {},
+                "message": "Metric \"candidate-avg-latency-seconds\" assessed Failed due to failed (1) \u003e failureLimit (0)",
+                "metricResults": [
+                    {
+                        "consecutiveSuccess": 1,
+                        "count": 1,
+                        "measurements": [
+                            {
+                                "finishedAt": "2026-12-30T23:17:19Z",
+                                "phase": "Successful",
+                                "startedAt": "2026-12-30T23:17:19Z",
+                                "value": "[37.30298410007916]"
+                            }
+                        ],
+                        "metadata": {
+                            "ResolvedPrometheusQuery": "sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"6b67dfbc5\",route=~\"/materiels|/reservations\"}[2m]))\n"
+                        },
+                        "name": "candidate-min-requests",
+                        "phase": "Successful",
+                        "successful": 1
+                    },
+                    {
+                        "count": 1,
+                        "failed": 1,
+                        "measurements": [
+                            {
+                                "finishedAt": "2026-12-30T23:17:19Z",
+                                "phase": "Failed",
+                                "startedAt": "2026-12-30T23:17:19Z",
+                                "value": "[1.502224887531955]"
+                            }
+                        ],
+                        "metadata": {
+                            "ResolvedPrometheusQuery": "(\n  sum(increase(code212_http_request_duration_seconds_sum{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"6b67dfbc5\",route=~\"/materiels|/reservations\"}[2m]))\n  /\n  sum(increase(code212_http_request_duration_seconds_count{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"6b67dfbc5\",route=~\"/materiels|/reservations\"}[2m]))\n)\nand\n(\n  sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"6b67dfbc5\",route=~\"/materiels|/reservations\"}[2m])) \u003e= 20\n)\n"
+                        },
+                        "name": "candidate-avg-latency-seconds",
+                        "phase": "Failed"
+                    }
+                ],
+                "phase": "Failed",
+                "runSummary": {
+                    "count": 2,
+                    "failed": 1,
+                    "successful": 1
+                },
+                "startedAt": "2026-12-30T23:15:19Z"
+            }
+        },
+        {
+            "apiVersion": "argoproj.io/v1alpha1",
+            "kind": "AnalysisRun",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/revision": "3"
+                },
+                "creationTimestamp": "2026-12-30T23:15:09Z",
+                "generation": 4,
+                "labels": {
+                    "app.kubernetes.io/name": "reservations",
+                    "rollout-type": "Step",
+                    "rollouts-pod-template-hash": "74d5c4f75d",
+                    "step-index": "1"
+                },
+                "name": "reservations-74d5c4f75d-3-1",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "reservations",
+                        "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+                    }
+                ],
+                "resourceVersion": "7111",
+                "uid": "a676f321-2ba5-4dbe-b181-a6e3a3f8094a"
+            },
+            "spec": {
+                "args": [
+                    {
+                        "name": "pod-hash",
+                        "value": "74d5c4f75d"
+                    }
+                ],
+                "metrics": [
+                    {
+                        "count": 1,
+                        "failureCondition": "false",
+                        "inconclusiveLimit": 0,
+                        "initialDelay": "2m",
+                        "interval": "30s",
+                        "name": "candidate-min-requests",
+                        "provider": {
+                            "prometheus": {
+                                "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                                "authentication": {
+                                    "basicAuth": {},
+                                    "oauth2": {},
+                                    "sigv4": {}
+                                },
+                                "query": "sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n"
+                            }
+                        },
+                        "successCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003e= 20"
+                    },
+                    {
+                        "count": 1,
+                        "failureCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003e 0.5",
+                        "failureLimit": 0,
+                        "inconclusiveLimit": 0,
+                        "initialDelay": "2m",
+                        "interval": "30s",
+                        "name": "candidate-avg-latency-seconds",
+                        "provider": {
+                            "prometheus": {
+                                "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                                "authentication": {
+                                    "basicAuth": {},
+                                    "oauth2": {},
+                                    "sigv4": {}
+                                },
+                                "query": "(\n  sum(increase(code212_http_request_duration_seconds_sum{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n  /\n  sum(increase(code212_http_request_duration_seconds_count{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n)\nand\n(\n  sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m])) \u003e= 20\n)\n"
+                            }
+                        },
+                        "successCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003c= 0.5"
+                    }
+                ],
+                "terminate": true
+            },
+            "status": {
+                "completedAt": "2026-12-30T23:15:11Z",
+                "dryRunSummary": {},
+                "message": "Run Terminated",
+                "phase": "Successful",
+                "runSummary": {
+                    "count": 2
+                },
+                "startedAt": "2026-12-30T23:15:09Z"
+            }
+        },
+        {
+            "apiVersion": "argoproj.io/v1alpha1",
+            "kind": "AnalysisRun",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/revision": "2"
+                },
+                "creationTimestamp": "2026-12-30T23:12:08Z",
+                "generation": 3,
+                "labels": {
+                    "app.kubernetes.io/name": "reservations",
+                    "rollout-type": "Step",
+                    "rollouts-pod-template-hash": "7b9ccfcdc8",
+                    "step-index": "1"
+                },
+                "name": "reservations-7b9ccfcdc8-2-1",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "reservations",
+                        "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+                    }
+                ],
+                "resourceVersion": "6936",
+                "uid": "6a691581-f70e-4040-92c6-0d811e72903c"
+            },
+            "spec": {
+                "args": [
+                    {
+                        "name": "pod-hash",
+                        "value": "7b9ccfcdc8"
+                    }
+                ],
+                "metrics": [
+                    {
+                        "count": 1,
+                        "failureCondition": "false",
+                        "inconclusiveLimit": 0,
+                        "initialDelay": "2m",
+                        "interval": "30s",
+                        "name": "candidate-min-requests",
+                        "provider": {
+                            "prometheus": {
+                                "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                                "authentication": {
+                                    "basicAuth": {},
+                                    "oauth2": {},
+                                    "sigv4": {}
+                                },
+                                "query": "sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n"
+                            }
+                        },
+                        "successCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003e= 20"
+                    },
+                    {
+                        "count": 1,
+                        "failureCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003e 0.5",
+                        "failureLimit": 0,
+                        "inconclusiveLimit": 0,
+                        "initialDelay": "2m",
+                        "interval": "30s",
+                        "name": "candidate-avg-latency-seconds",
+                        "provider": {
+                            "prometheus": {
+                                "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                                "authentication": {
+                                    "basicAuth": {},
+                                    "oauth2": {},
+                                    "sigv4": {}
+                                },
+                                "query": "(\n  sum(increase(code212_http_request_duration_seconds_sum{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n  /\n  sum(increase(code212_http_request_duration_seconds_count{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m]))\n)\nand\n(\n  sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"{{args.pod-hash}}\",route=~\"/materiels|/reservations\"}[2m])) \u003e= 20\n)\n"
+                            }
+                        },
+                        "successCondition": "len(result) \u003e 0 \u0026\u0026 result[0] \u003c= 0.5"
+                    }
+                ]
+            },
+            "status": {
+                "completedAt": "2026-12-30T23:14:08Z",
+                "dryRunSummary": {},
+                "metricResults": [
+                    {
+                        "consecutiveSuccess": 1,
+                        "count": 1,
+                        "measurements": [
+                            {
+                                "finishedAt": "2026-12-30T23:14:08Z",
+                                "phase": "Successful",
+                                "startedAt": "2026-12-30T23:14:08Z",
+                                "value": "[22.27217871121251]"
+                            }
+                        ],
+                        "metadata": {
+                            "ResolvedPrometheusQuery": "sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"7b9ccfcdc8\",route=~\"/materiels|/reservations\"}[2m]))\n"
+                        },
+                        "name": "candidate-min-requests",
+                        "phase": "Successful",
+                        "successful": 1
+                    },
+                    {
+                        "consecutiveSuccess": 1,
+                        "count": 1,
+                        "measurements": [
+                            {
+                                "finishedAt": "2026-12-30T23:14:08Z",
+                                "phase": "Successful",
+                                "startedAt": "2026-12-30T23:14:08Z",
+                                "value": "[0.0010901052631578944]"
+                            }
+                        ],
+                        "metadata": {
+                            "ResolvedPrometheusQuery": "(\n  sum(increase(code212_http_request_duration_seconds_sum{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"7b9ccfcdc8\",route=~\"/materiels|/reservations\"}[2m]))\n  /\n  sum(increase(code212_http_request_duration_seconds_count{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"7b9ccfcdc8\",route=~\"/materiels|/reservations\"}[2m]))\n)\nand\n(\n  sum(increase(code212_http_requests_total{namespace=\"reservations-recette\",rollouts_pod_template_hash=\"7b9ccfcdc8\",route=~\"/materiels|/reservations\"}[2m])) \u003e= 20\n)\n"
+                        },
+                        "name": "candidate-avg-latency-seconds",
+                        "phase": "Successful",
+                        "successful": 1
+                    }
+                ],
+                "phase": "Successful",
+                "runSummary": {
+                    "count": 2,
+                    "successful": 2
+                },
+                "startedAt": "2026-12-30T23:12:08Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:03Z",
+                "generateName": "reservations-74d5c4f75d-",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212",
+                    "rollouts-pod-template-hash": "74d5c4f75d"
+                },
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "reservations-74d5c4f75d",
+                        "uid": "d256c502-b50e-4e9b-bda1-ac756301cf35"
+                    }
+                ],
+                "resourceVersion": "11098",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "SERVER_ADDRESS",
+                                "value": "0.0.0.0"
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "value": "8080"
+                            }
+                        ],
+                        "image": "localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 15,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 2
+                        },
+                        "name": "reservations",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 5,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 2
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "384Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-ffcvm",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "minikube",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-ffcvm",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "allocatedResources": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                },
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-31T00:22:06Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T23:15:03Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-31T00:22:13Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-31T00:22:13Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T23:15:03Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "100m",
+                            "memory": "128Mi"
+                        },
+                        "containerID": "containerd://db25748f0e2b1a2a2f05a4b5d783a65703018e5124c8b54b7fdddaf09ae86cd6",
+                        "image": "localhost:5000/code212/reservations:v2",
+                        "imageID": "localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "containerd://f846356245070bcd976199fb8996f1da44751ea4f6857847edd125b58d1f59b6",
+                                "exitCode": 255,
+                                "finishedAt": "2026-12-31T00:21:57Z",
+                                "reason": "Unknown",
+                                "startedAt": "2026-12-30T23:15:04Z"
+                            }
+                        },
+                        "name": "reservations",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "384Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "restartCount": 1,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-31T00:22:06Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-ffcvm",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.49.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.49.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.0.15",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.15"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "resources": {
+                    "limits": {
+                        "cpu": "500m",
+                        "memory": "384Mi"
+                    },
+                    "requests": {
+                        "cpu": "79m",
+                        "memory": "128Mi"
+                    }
+                },
+                "startTime": "2026-12-30T23:15:03Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "argo-rollouts.argoproj.io/managed-by-rollouts": "reservations",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/env\":\"recette\",\"app.kubernetes.io/name\":\"reservations\",\"app.kubernetes.io/part-of\":\"code212\",\"app.kubernetes.io/role\":\"canary\"},\"name\":\"reservations-canary\",\"namespace\":\"reservations-recette\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":8080,\"protocol\":\"TCP\",\"targetPort\":\"http\"}],\"selector\":{\"app.kubernetes.io/name\":\"reservations\"},\"type\":\"ClusterIP\"}}\n"
+                },
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "labels": {
+                    "app.kubernetes.io/env": "recette",
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212",
+                    "app.kubernetes.io/role": "canary"
+                },
+                "name": "reservations-canary",
+                "namespace": "reservations-recette",
+                "resourceVersion": "9955",
+                "uid": "e9526117-31f0-4c09-8a09-53c8d383fb50"
+            },
+            "spec": {
+                "clusterIP": "10.97.21.233",
+                "clusterIPs": [
+                    "10.97.21.233"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": "http"
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/name": "reservations",
+                    "rollouts-pod-template-hash": "74d5c4f75d"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/env\":\"recette\",\"app.kubernetes.io/name\":\"reservations\",\"app.kubernetes.io/part-of\":\"code212\",\"app.kubernetes.io/role\":\"metrics\"},\"name\":\"reservations-metrics\",\"namespace\":\"reservations-recette\"},\"spec\":{\"clusterIP\":\"None\",\"ports\":[{\"name\":\"http\",\"port\":8080,\"protocol\":\"TCP\",\"targetPort\":\"http\"}],\"selector\":{\"app.kubernetes.io/name\":\"reservations\"},\"type\":\"ClusterIP\"}}\n"
+                },
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "labels": {
+                    "app.kubernetes.io/env": "recette",
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212",
+                    "app.kubernetes.io/role": "metrics"
+                },
+                "name": "reservations-metrics",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6488",
+                "uid": "e6eda1de-04ea-42b7-b606-80269ffd9599"
+            },
+            "spec": {
+                "clusterIP": "None",
+                "clusterIPs": [
+                    "None"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": "http"
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/name": "reservations"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "argo-rollouts.argoproj.io/managed-by-rollouts": "reservations",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/env\":\"recette\",\"app.kubernetes.io/name\":\"reservations\",\"app.kubernetes.io/part-of\":\"code212\",\"app.kubernetes.io/role\":\"stable\"},\"name\":\"reservations-stable\",\"namespace\":\"reservations-recette\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":8080,\"protocol\":\"TCP\",\"targetPort\":\"http\"}],\"selector\":{\"app.kubernetes.io/name\":\"reservations\"},\"type\":\"ClusterIP\"}}\n"
+                },
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "labels": {
+                    "app.kubernetes.io/env": "recette",
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212",
+                    "app.kubernetes.io/role": "stable"
+                },
+                "name": "reservations-stable",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7113",
+                "uid": "00e8df50-cdc3-4241-8703-32d30b55314a"
+            },
+            "spec": {
+                "clusterIP": "10.100.60.127",
+                "clusterIPs": [
+                    "10.100.60.127"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": "http"
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/name": "reservations",
+                    "rollouts-pod-template-hash": "74d5c4f75d"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/env\":\"recette\",\"app.kubernetes.io/name\":\"reservations\",\"app.kubernetes.io/part-of\":\"code212\"},\"name\":\"reservations-ingress\",\"namespace\":\"reservations-recette\"},\"spec\":{\"ingressClassName\":\"nginx\",\"rules\":[{\"host\":\"reservations.recette.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"reservations-stable\",\"port\":{\"number\":8080}}},\"path\":\"/\",\"pathType\":\"Prefix\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/env": "recette",
+                    "app.kubernetes.io/name": "reservations",
+                    "app.kubernetes.io/part-of": "code212"
+                },
+                "name": "reservations-ingress",
+                "namespace": "reservations-recette",
+                "resourceVersion": "11404",
+                "uid": "525b2aa0-a55f-47ff-9f5b-a64e90cd7afb"
+            },
+            "spec": {
+                "ingressClassName": "nginx",
+                "rules": [
+                    {
+                        "host": "reservations.recette.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "reservations-stable",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {
+                    "ingress": [
+                        {
+                            "ip": "192.168.49.2"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "nginx.ingress.kubernetes.io/canary": "true",
+                    "nginx.ingress.kubernetes.io/canary-weight": "0"
+                },
+                "creationTimestamp": "2026-12-30T23:10:43Z",
+                "generation": 1,
+                "name": "reservations-reservations-ingress-canary",
+                "namespace": "reservations-recette",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "reservations",
+                        "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+                    }
+                ],
+                "resourceVersion": "11405",
+                "uid": "c25b2962-8bba-407a-b455-3ad621fc1473"
+            },
+            "spec": {
+                "ingressClassName": "nginx",
+                "rules": [
+                    {
+                        "host": "reservations.recette.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "reservations-canary",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {
+                    "ingress": [
+                        {
+                            "ip": "192.168.49.2"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-12-30T22:58:18.157521Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "reservations-576f476946-x6qhr",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5208",
+                "uid": "96f8495f-8d97-4586-842f-408d94ef8558"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned reservations-recette/reservations-576f476946-x6qhr to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T22:58:18Z",
+                "name": "reservations-576f476946-x6qhr.18f62a32a34f784a",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5214",
+                "uid": "53bf7701-ff7c-44c6-adba-c20c88a0cd4c"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-minikube",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 49,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T22:58:18Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-576f476946-x6qhr",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5212",
+                "uid": "96f8495f-8d97-4586-842f-408d94ef8558"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:08:31Z",
+            "message": "Failed to apply default image tag \"REPLACE_WITH_REGISTRY/code212/reservations@sha256:REPLACE_WITH_DIGEST_FROM_CHANTIER_03\": couldn't parse image name \"REPLACE_WITH_REGISTRY/code212/reservations@sha256:REPLACE_WITH_DIGEST_FROM_CHANTIER_03\": invalid reference format",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T22:58:18Z",
+                "name": "reservations-576f476946-x6qhr.18f62a32c579196d",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6279",
+                "uid": "c49cfbd6-87b4-4af4-a633-a99efcfe1691"
+            },
+            "reason": "InspectFailed",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 12,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T22:58:18Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-576f476946-x6qhr",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5212",
+                "uid": "96f8495f-8d97-4586-842f-408d94ef8558"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:00:36Z",
+            "message": "Error: InvalidImageName",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T22:58:18Z",
+                "name": "reservations-576f476946-x6qhr.18f62a32c5799778",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5453",
+                "uid": "35508bb1-1d84-4a48-ab8e-786e34976a95"
+            },
+            "reason": "Failed",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T22:58:18Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-576f476946",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5205",
+                "uid": "1d05dd36-2279-4868-8919-3509fba9d1f8"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T22:58:18Z",
+            "message": "Created pod: reservations-576f476946-x6qhr",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T22:58:18Z",
+                "name": "reservations-576f476946.18f62a32a230ce16",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5209",
+                "uid": "d0ff31ad-6302-43a0-8a14-54a546dcf0ad"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:17:19Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "AnalysisRun",
+                "name": "reservations-6b67dfbc5-4-1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7169",
+                "uid": "6e9b8fc2-1db6-44e0-ae8b-bdb260168696"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:19Z",
+            "message": "Metric 'candidate-min-requests' Completed. Result: Successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:17:19Z",
+                "name": "reservations-6b67dfbc5-4-1.18f62b3c434b7939",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7372",
+                "uid": "dd26f343-29ad-4e0d-9bac-85e451e755b8"
+            },
+            "reason": "MetricSuccessful",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:17:19Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "AnalysisRun",
+                "name": "reservations-6b67dfbc5-4-1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7169",
+                "uid": "6e9b8fc2-1db6-44e0-ae8b-bdb260168696"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:19Z",
+            "message": "Metric 'candidate-avg-latency-seconds' Completed. Result: Failed",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:17:19Z",
+                "name": "reservations-6b67dfbc5-4-1.18f62b3c434d727a",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7374",
+                "uid": "2df62499-495d-4c1c-a0eb-9da2501d7b77"
+            },
+            "reason": "MetricFailed",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:17:19Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "AnalysisRun",
+                "name": "reservations-6b67dfbc5-4-1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7169",
+                "uid": "6e9b8fc2-1db6-44e0-ae8b-bdb260168696"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:19Z",
+            "message": "Analysis Completed. Result: Failed",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:17:19Z",
+                "name": "reservations-6b67dfbc5-4-1.18f62b3c434e8252",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7375",
+                "uid": "331d72dc-aea7-485c-8e64-70095de6c437"
+            },
+            "reason": "AnalysisRunFailed",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-12-30T23:15:11.792986Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "reservations-6b67dfbc5-ptw4c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7127",
+                "uid": "4aaba1e0-3131-441b-8c63-27ecaac1ce69"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned reservations-recette/reservations-6b67dfbc5-ptw4c to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:11Z",
+                "name": "reservations-6b67dfbc5-ptw4c.18f62b1ea4ae7972",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7132",
+                "uid": "86d8b39b-b8b7-4784-a7b4-3e55a0da47fc"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-minikube",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-6b67dfbc5-ptw4c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7128",
+                "uid": "4aaba1e0-3131-441b-8c63-27ecaac1ce69"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:12Z",
+            "message": "Pulling image \"localhost:5000/code212/reservations@sha256:ac5d385f311d8371fb12ca676df716c3406a3d1a9465fc576b1c732b44656470\"",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:12Z",
+                "name": "reservations-6b67dfbc5-ptw4c.18f62b1ec8b2b9ee",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7138",
+                "uid": "215eb244-d79f-41d3-89ed-08e71b540e29"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-6b67dfbc5-ptw4c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7128",
+                "uid": "4aaba1e0-3131-441b-8c63-27ecaac1ce69"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:12Z",
+            "message": "Successfully pulled image \"localhost:5000/code212/reservations@sha256:ac5d385f311d8371fb12ca676df716c3406a3d1a9465fc576b1c732b44656470\" in 52ms (52ms including waiting). Image size: 109979899 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:12Z",
+                "name": "reservations-6b67dfbc5-ptw4c.18f62b1ecbdbe4d5",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7141",
+                "uid": "daffedb2-32d5-465c-bfa1-9aef6767575b"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-6b67dfbc5-ptw4c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7128",
+                "uid": "4aaba1e0-3131-441b-8c63-27ecaac1ce69"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:12Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:12Z",
+                "name": "reservations-6b67dfbc5-ptw4c.18f62b1ecd8b2d23",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7142",
+                "uid": "b263b340-e538-42de-8957-bcf3f62910f7"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-6b67dfbc5-ptw4c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7128",
+                "uid": "4aaba1e0-3131-441b-8c63-27ecaac1ce69"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:12Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:12Z",
+                "name": "reservations-6b67dfbc5-ptw4c.18f62b1ed3a650ad",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7143",
+                "uid": "bab5fbf2-da7c-4bb3-9e16-fbe66f16e209"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:17:49Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-6b67dfbc5-ptw4c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7128",
+                "uid": "4aaba1e0-3131-441b-8c63-27ecaac1ce69"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:49Z",
+            "message": "Stopping container reservations",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:17:49Z",
+                "name": "reservations-6b67dfbc5-ptw4c.18f62b4342c1a1d5",
+                "namespace": "reservations-recette",
+                "resourceVersion": "9950",
+                "uid": "2fca818a-78f4-4810-8a91-2f7e7b43d9b5"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:11Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-6b67dfbc5",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7126",
+                "uid": "ab831974-e0b7-43a4-b9ef-e255909bf799"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:11Z",
+            "message": "Created pod: reservations-6b67dfbc5-ptw4c",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:11Z",
+                "name": "reservations-6b67dfbc5.18f62b1ea42aa3b9",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7129",
+                "uid": "f271651d-b869-4cb3-bde0-eb26febc9247"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:17:49Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-6b67dfbc5",
+                "namespace": "reservations-recette",
+                "resourceVersion": "9945",
+                "uid": "ab831974-e0b7-43a4-b9ef-e255909bf799"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:49Z",
+            "message": "Deleted pod: reservations-6b67dfbc5-ptw4c",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:17:49Z",
+                "name": "reservations-6b67dfbc5.18f62b43427cbc6f",
+                "namespace": "reservations-recette",
+                "resourceVersion": "9947",
+                "uid": "4680436a-cc01-48e1-98a9-fc14795a568a"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:11Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "AnalysisRun",
+                "name": "reservations-74d5c4f75d-3-1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7109",
+                "uid": "a676f321-2ba5-4dbe-b181-a6e3a3f8094a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:11Z",
+            "message": "Analysis Completed. Result: Successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:11Z",
+                "name": "reservations-74d5c4f75d-3-1.18f62b1e914a217a",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7110",
+                "uid": "ecaf104c-bad9-4791-ba8d-c71517c3888d"
+            },
+            "reason": "AnalysisRunSuccessful",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-12-30T23:10:37.963004Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-v28xd",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6516",
+                "uid": "6bfd436e-f242-4510-a275-9d1c08a5e9b6"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned reservations-recette/reservations-74d5c4f75d-v28xd to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations-74d5c4f75d-v28xd.18f62adee3247e9f",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6521",
+                "uid": "118378ab-7be9-458f-9ae7-26a459c38073"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-minikube",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-v28xd",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6518",
+                "uid": "6bfd436e-f242-4510-a275-9d1c08a5e9b6"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:38Z",
+            "message": "Pulling image \"localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b\"",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:38Z",
+                "name": "reservations-74d5c4f75d-v28xd.18f62adeffa56e1b",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6526",
+                "uid": "fa241845-a67b-41e2-a8b9-cdd04b422eb4"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-v28xd",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6518",
+                "uid": "6bfd436e-f242-4510-a275-9d1c08a5e9b6"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:38Z",
+            "message": "Successfully pulled image \"localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b\" in 35ms (35ms including waiting). Image size: 109979885 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:38Z",
+                "name": "reservations-74d5c4f75d-v28xd.18f62adf01c1c109",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6528",
+                "uid": "9f04d414-4ed1-4c5e-8940-be7c6c3fa8da"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-v28xd",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6518",
+                "uid": "6bfd436e-f242-4510-a275-9d1c08a5e9b6"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:38Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:38Z",
+                "name": "reservations-74d5c4f75d-v28xd.18f62adf036dceec",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6530",
+                "uid": "78b73ebd-9fd9-4da9-90d2-d3527cd3233b"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:38Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-v28xd",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6518",
+                "uid": "6bfd436e-f242-4510-a275-9d1c08a5e9b6"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:38Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:38Z",
+                "name": "reservations-74d5c4f75d-v28xd.18f62adf090b3df6",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6531",
+                "uid": "5f853d46-f793-4e01-a0da-0492092af4ee"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-v28xd",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6518",
+                "uid": "6bfd436e-f242-4510-a275-9d1c08a5e9b6"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:48Z",
+            "message": "Stopping container reservations",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:48Z",
+                "name": "reservations-74d5c4f75d-v28xd.18f62b191cf4cf6e",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7028",
+                "uid": "7e796334-333a-4a12-8719-7d2f1410dd14"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-12-30T23:15:03.433275Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7064",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned reservations-recette/reservations-74d5c4f75d-wcw7v to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:03Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62b1cb2675f99",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7069",
+                "uid": "3f8d3b6a-43b0-44f3-96a0-99fbbef1aa6b"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-minikube",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7067",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:03Z",
+            "message": "Container image \"localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:03Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62b1ccffe56ad",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7073",
+                "uid": "db5b8af2-4263-4b20-81e2-5907857cbeb3"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7067",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:03Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:03Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62b1cd0fab6c4",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7075",
+                "uid": "13aa3e0b-2fbc-4517-a3fb-8c97d206cc6a"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:04Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7067",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:04Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:04Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62b1cd5b91ef2",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7076",
+                "uid": "76396175-ad61-4a02-b18e-698189a1ebcf"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-31T00:22:04Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7095",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-31T00:22:04Z",
+            "message": "Pod sandbox changed, it will be killed and re-created.",
+            "metadata": {
+                "creationTimestamp": "2026-12-31T00:22:05Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62ec508c1615a",
+                "namespace": "reservations-recette",
+                "resourceVersion": "10913",
+                "uid": "a20201ba-62ef-4dc4-b280-c2ff002a5f6e"
+            },
+            "reason": "SandboxChanged",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-31T00:22:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7095",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-31T00:22:06Z",
+            "message": "Container image \"localhost:5000/code212/reservations@sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-31T00:22:06Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62ec54700f9b4",
+                "namespace": "reservations-recette",
+                "resourceVersion": "10940",
+                "uid": "4653d494-e5bf-4311-99a0-2316e1e61251"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-31T00:22:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7095",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-31T00:22:06Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-31T00:22:06Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62ec558186896",
+                "namespace": "reservations-recette",
+                "resourceVersion": "10964",
+                "uid": "484c1aca-56bd-4169-8dd8-cf9e2b2432b0"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-31T00:22:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-74d5c4f75d-wcw7v",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7095",
+                "uid": "1191556d-b4b9-4923-bdc3-da10237eceb9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-31T00:22:06Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-31T00:22:06Z",
+                "name": "reservations-74d5c4f75d-wcw7v.18f62ec56d96d3e2",
+                "namespace": "reservations-recette",
+                "resourceVersion": "10981",
+                "uid": "4cabb98b-2591-4e59-90a2-88f4a347b8ca"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-74d5c4f75d",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6510",
+                "uid": "d256c502-b50e-4e9b-bda1-ac756301cf35"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:37Z",
+            "message": "Created pod: reservations-74d5c4f75d-v28xd",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations-74d5c4f75d.18f62adee2c02be4",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6517",
+                "uid": "955d9e0d-107f-4810-8d26-3b5eaf9f5240"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:48Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-74d5c4f75d",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7022",
+                "uid": "d256c502-b50e-4e9b-bda1-ac756301cf35"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:48Z",
+            "message": "Deleted pod: reservations-74d5c4f75d-v28xd",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:48Z",
+                "name": "reservations-74d5c4f75d.18f62b191c8963db",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7026",
+                "uid": "541acde8-035e-4b69-8814-9370b0594faa"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:03Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-74d5c4f75d",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7063",
+                "uid": "d256c502-b50e-4e9b-bda1-ac756301cf35"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:03Z",
+            "message": "Created pod: reservations-74d5c4f75d-wcw7v",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:03Z",
+                "name": "reservations-74d5c4f75d.18f62b1cb1ef77c5",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7066",
+                "uid": "8249443d-e18b-47c2-93a1-309818457faf"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "AnalysisRun",
+                "name": "reservations-7b9ccfcdc8-2-1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6746",
+                "uid": "6a691581-f70e-4040-92c6-0d811e72903c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Metric 'candidate-min-requests' Completed. Result: Successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations-7b9ccfcdc8-2-1.18f62b0fcb8806bc",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6935",
+                "uid": "20b1a524-d059-491a-8fce-f1fac8b12eef"
+            },
+            "reason": "MetricSuccessful",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "AnalysisRun",
+                "name": "reservations-7b9ccfcdc8-2-1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6746",
+                "uid": "6a691581-f70e-4040-92c6-0d811e72903c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Metric 'candidate-avg-latency-seconds' Completed. Result: Successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations-7b9ccfcdc8-2-1.18f62b0fcb8ab8e1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6937",
+                "uid": "32a7802e-2b32-4c01-928f-29cbd7ca4bb2"
+            },
+            "reason": "MetricSuccessful",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "AnalysisRun",
+                "name": "reservations-7b9ccfcdc8-2-1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6746",
+                "uid": "6a691581-f70e-4040-92c6-0d811e72903c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Analysis Completed. Result: Successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations-7b9ccfcdc8-2-1.18f62b0fcb8b8d74",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6938",
+                "uid": "d2771a8d-739b-4a18-8b0b-dca03930e942"
+            },
+            "reason": "AnalysisRunSuccessful",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-12-30T23:12:01.732002Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "reservations-7b9ccfcdc8-64547",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6702",
+                "uid": "68592182-bcbf-45e4-a29b-fd16bf2a64f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned reservations-recette/reservations-7b9ccfcdc8-64547 to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "name": "reservations-7b9ccfcdc8-64547.18f62af2642a109e",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6707",
+                "uid": "5644f93f-f023-4b2c-9326-4e3ca11de461"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-minikube",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-7b9ccfcdc8-64547",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6704",
+                "uid": "68592182-bcbf-45e4-a29b-fd16bf2a64f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:02Z",
+            "message": "Pulling image \"localhost:5000/code212/reservations@sha256:82b4c761829aa346a5105db430e2c1c94f13c9a281dd50f4d7491e4d39994e80\"",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:02Z",
+                "name": "reservations-7b9ccfcdc8-64547.18f62af283745049",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6711",
+                "uid": "4bc750d7-1bc4-468f-a2dc-8298c4e03fea"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-7b9ccfcdc8-64547",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6704",
+                "uid": "68592182-bcbf-45e4-a29b-fd16bf2a64f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:02Z",
+            "message": "Successfully pulled image \"localhost:5000/code212/reservations@sha256:82b4c761829aa346a5105db430e2c1c94f13c9a281dd50f4d7491e4d39994e80\" in 54ms (55ms including waiting). Image size: 109979885 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:02Z",
+                "name": "reservations-7b9ccfcdc8-64547.18f62af286bc9138",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6713",
+                "uid": "b19c1e82-d96a-48fd-9026-c5e24815dec3"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-7b9ccfcdc8-64547",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6704",
+                "uid": "68592182-bcbf-45e4-a29b-fd16bf2a64f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:02Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:02Z",
+                "name": "reservations-7b9ccfcdc8-64547.18f62af288717373",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6714",
+                "uid": "8a759f56-f42c-4e08-ac2c-07bc93b24318"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-7b9ccfcdc8-64547",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6704",
+                "uid": "68592182-bcbf-45e4-a29b-fd16bf2a64f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:02Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:02Z",
+                "name": "reservations-7b9ccfcdc8-64547.18f62af28db98d20",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6715",
+                "uid": "cc5fcc3a-6bb5-49e8-9d37-fe6f0cd5ea58"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:41Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{reservations}",
+                "kind": "Pod",
+                "name": "reservations-7b9ccfcdc8-64547",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6704",
+                "uid": "68592182-bcbf-45e4-a29b-fd16bf2a64f7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:41Z",
+            "message": "Stopping container reservations",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:41Z",
+                "name": "reservations-7b9ccfcdc8-64547.18f62b25737969b0",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7213",
+                "uid": "f1a06fa8-0fe4-4204-8207-2ab7dde38822"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:01Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-7b9ccfcdc8",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6700",
+                "uid": "4ccaa526-e5a4-472e-8dcc-195247cedd75"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:01Z",
+            "message": "Created pod: reservations-7b9ccfcdc8-64547",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "name": "reservations-7b9ccfcdc8.18f62af263ccd4de",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6705",
+                "uid": "e7bbabf1-7e6f-4cac-8454-27d38205a708"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:41Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "reservations-7b9ccfcdc8",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7206",
+                "uid": "4ccaa526-e5a4-472e-8dcc-195247cedd75"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:41Z",
+            "message": "Deleted pod: reservations-7b9ccfcdc8-64547",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:41Z",
+                "name": "reservations-7b9ccfcdc8.18f62b257340fb41",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7209",
+                "uid": "649b6d18-3a4a-455d-b7d4-9ca543119d30"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "networking.k8s.io/v1",
+                "kind": "Ingress",
+                "name": "reservations-ingress",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6500",
+                "uid": "525b2aa0-a55f-47ff-9f5b-a64e90cd7afb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:11:01Z",
+            "message": "Scheduled for sync",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations-ingress.18f62adedc082e7f",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6596",
+                "uid": "c5b63ad9-4e79-4d11-97ea-b25401b56631"
+            },
+            "reason": "Sync",
+            "reportingComponent": "nginx-ingress-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "nginx-ingress-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-31T00:22:39Z",
+            "involvedObject": {
+                "apiVersion": "networking.k8s.io/v1",
+                "kind": "Ingress",
+                "name": "reservations-ingress",
+                "namespace": "reservations-recette",
+                "resourceVersion": "10819",
+                "uid": "525b2aa0-a55f-47ff-9f5b-a64e90cd7afb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-31T00:23:39Z",
+            "message": "Scheduled for sync",
+            "metadata": {
+                "creationTimestamp": "2026-12-31T00:22:39Z",
+                "name": "reservations-ingress.18f62ecd187c508b",
+                "namespace": "reservations-recette",
+                "resourceVersion": "11406",
+                "uid": "5bb5b298-328b-41be-8389-e96b256fbb92"
+            },
+            "reason": "Sync",
+            "reportingComponent": "nginx-ingress-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "nginx-ingress-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 10,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:43Z",
+            "involvedObject": {
+                "apiVersion": "networking.k8s.io/v1",
+                "kind": "Ingress",
+                "name": "reservations-reservations-ingress-canary",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6561",
+                "uid": "c25b2962-8bba-407a-b455-3ad621fc1473"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:19Z",
+            "message": "Scheduled for sync",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:43Z",
+                "name": "reservations-reservations-ingress-canary.18f62ae048b79366",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7384",
+                "uid": "5deb6cb0-1ac7-46fc-a988-fbd07bc317c9"
+            },
+            "reason": "Sync",
+            "reportingComponent": "nginx-ingress-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "nginx-ingress-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-31T00:22:39Z",
+            "involvedObject": {
+                "apiVersion": "networking.k8s.io/v1",
+                "kind": "Ingress",
+                "name": "reservations-reservations-ingress-canary",
+                "namespace": "reservations-recette",
+                "resourceVersion": "10820",
+                "uid": "c25b2962-8bba-407a-b455-3ad621fc1473"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-31T00:23:39Z",
+            "message": "Scheduled for sync",
+            "metadata": {
+                "creationTimestamp": "2026-12-31T00:22:39Z",
+                "name": "reservations-reservations-ingress-canary.18f62ecd1889eaa9",
+                "namespace": "reservations-recette",
+                "resourceVersion": "11407",
+                "uid": "b4b5cd70-d7bb-4d67-a986-22f854a8411e"
+            },
+            "reason": "Sync",
+            "reportingComponent": "nginx-ingress-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "nginx-ingress-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T22:58:18Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5204",
+                "uid": "96b029bd-634c-47b5-bf56-786e8706adf6"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T22:58:18Z",
+            "message": "Scaled up replica set reservations-576f476946 from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T22:58:18Z",
+                "name": "reservations.18f62a32a18070b1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "5206",
+                "uid": "0e03a780-9dd3-48f6-8d44-62e505912086"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6496",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:37Z",
+            "message": "Rollout resource added to informer: reservations-recette/reservations",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations.18f62aded8876f09",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6498",
+                "uid": "4ecbbf85-2dc2-4c75-ae13-19935b9e4f30"
+            },
+            "reason": "RolloutAddedToInformer",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6504",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:37Z",
+            "message": "Rollout updated to revision 1",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations.18f62adede3544ca",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6505",
+                "uid": "faaaccea-7d98-48f9-bdf3-c7e1ecd79952"
+            },
+            "reason": "RolloutUpdated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6504",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:37Z",
+            "message": "Created ReplicaSet reservations-74d5c4f75d (revision 1)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations.18f62adede37f51c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6507",
+                "uid": "fd232b56-3325-4eff-a23f-1f33411e1282"
+            },
+            "reason": "NewReplicaSetCreated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6506",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:37Z",
+            "message": "Rollout not completed, started update to revision 1 (74d5c4f75d)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations.18f62adedf9d5bbc",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6508",
+                "uid": "11ec4a63-3cae-404a-a356-a88f0f5e764d"
+            },
+            "reason": "RolloutNotCompleted",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6509",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:37Z",
+            "message": "Scaled up ReplicaSet reservations-74d5c4f75d (revision 1) from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations.18f62adee14f668b",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6511",
+                "uid": "012dfad5-30e3-409d-a765-a2efb49df25e"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:37Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6509",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:37Z",
+            "message": "Rollout completed update to revision 1 (74d5c4f75d): Initial deploy",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:37Z",
+                "name": "reservations.18f62adee15f8abb",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6513",
+                "uid": "9919f637-66ba-4909-aee6-3ca2d441be7e"
+            },
+            "reason": "RolloutCompleted",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:43Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6523",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:43Z",
+            "message": "Switched selector for service 'reservations-stable' from '' to '74d5c4f75d'",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:43Z",
+                "name": "reservations.18f62ae047854499",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6558",
+                "uid": "7c4a0ab1-7fdf-4aac-a49a-731fe104ed0b"
+            },
+            "reason": "SwitchService",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:43Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6523",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:43Z",
+            "message": "Switched selector for service 'reservations-canary' from '' to '74d5c4f75d'",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:43Z",
+                "name": "reservations.18f62ae047fe783e",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6560",
+                "uid": "524529e2-7311-454d-b871-7f27d85aa85f"
+            },
+            "reason": "SwitchService",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:43Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6523",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:43Z",
+            "message": "Creating canary ingress `reservations-reservations-ingress-canary` with weight `0`",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:43Z",
+                "name": "reservations.18f62ae048018286",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6562",
+                "uid": "2b2e1651-7ff5-49eb-b3d1-08d3222ea07a"
+            },
+            "reason": "CreatingCanaryIngress",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:10:43Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6523",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:10:43Z",
+            "message": "Traffic weight updated to 0",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:10:43Z",
+                "name": "reservations.18f62ae048c31a27",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6564",
+                "uid": "8695f485-ad42-4de8-a6d5-ad0d2457bcdb"
+            },
+            "reason": "TrafficWeightUpdated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:01Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6693",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:01Z",
+            "message": "Rollout updated to revision 2",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "name": "reservations.18f62af25f885c91",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6694",
+                "uid": "747e18a7-5f7b-419f-ae30-9d8e359639fb"
+            },
+            "reason": "RolloutUpdated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:01Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6693",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:01Z",
+            "message": "Created ReplicaSet reservations-7b9ccfcdc8 (revision 2)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "name": "reservations.18f62af25f8a3126",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6696",
+                "uid": "d872c085-833a-4a75-9f60-49bbcd960761"
+            },
+            "reason": "NewReplicaSetCreated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:01Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6695",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:01Z",
+            "message": "Rollout not completed, started update to revision 2 (7b9ccfcdc8)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "name": "reservations.18f62af260f60260",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6697",
+                "uid": "53a6358a-2134-4f76-bffa-bd8db7c0867f"
+            },
+            "reason": "RolloutNotCompleted",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:01Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6698",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:01Z",
+            "message": "Traffic weight updated ",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "name": "reservations.18f62af2626c9305",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6699",
+                "uid": "9f9832b7-981d-4d68-9856-45523504dcc0"
+            },
+            "reason": "TrafficWeightUpdated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:01Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6698",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:01Z",
+            "message": "Scaled up ReplicaSet reservations-7b9ccfcdc8 (revision 2) from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:01Z",
+                "name": "reservations.18f62af2630d91ea",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6701",
+                "uid": "5be3bf25-cefd-49ff-95b4-c214ed18b299"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6710",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:08Z",
+            "message": "Switched selector for service 'reservations-canary' from '74d5c4f75d' to '7b9ccfcdc8'",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:08Z",
+                "name": "reservations.18f62af400fabaa1",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6738",
+                "uid": "cf8d2957-c6cf-458b-8f01-e356762dce15"
+            },
+            "reason": "SwitchService",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6710",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:08Z",
+            "message": "Updating Ingress `reservations-reservations-ingress-canary` to desiredWeight '10'",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:08Z",
+                "name": "reservations.18f62af40103b24b",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6740",
+                "uid": "e2a6526c-d842-485e-9e2f-59c4fe8281d7"
+            },
+            "reason": "PatchingCanaryIngress",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6710",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:08Z",
+            "message": "Traffic weight updated from 0 to 10",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:08Z",
+                "name": "reservations.18f62af40273b86c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6742",
+                "uid": "db4e646d-030f-40b5-8699-cc6f7a04f681"
+            },
+            "reason": "TrafficWeightUpdated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6710",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:08Z",
+            "message": "Rollout step 1/5 completed (setWeight: 10)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:08Z",
+                "name": "reservations.18f62af4028249bf",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6743",
+                "uid": "dc1a25bb-1d5f-4a9d-a3cb-6285bef63e61"
+            },
+            "reason": "RolloutStepCompleted",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:12:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6747",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:12:08Z",
+            "message": "Step Analysis Run 'reservations-7b9ccfcdc8-2-1' Status New: 'Running' Previous: ''",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:12:08Z",
+                "name": "reservations.18f62af405f7ee2c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6748",
+                "uid": "4d361fa5-b5e2-4c3a-9fe6-9b0027ebd899"
+            },
+            "reason": "AnalysisRunRunning",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6749",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Step Analysis Run 'reservations-7b9ccfcdc8-2-1' Status New: 'Successful' Previous: 'Running'",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations.18f62b0fccde7569",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6939",
+                "uid": "98753a93-6722-433b-bbd7-b1999633dcf0"
+            },
+            "reason": "AnalysisRunSuccessful",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6749",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Rollout step 2/5 completed (analysis)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations.18f62b0fcce8cf7e",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6940",
+                "uid": "bbd2790e-83c2-4fd8-b847-6cd067c9f94a"
+            },
+            "reason": "RolloutStepCompleted",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6941",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Updating Ingress `reservations-reservations-ingress-canary` to desiredWeight '50'",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations.18f62b0fce0f6649",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6942",
+                "uid": "1c76a611-5575-4d37-abe4-ec65e4f9cb93"
+            },
+            "reason": "PatchingCanaryIngress",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6941",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Traffic weight updated from 10 to 50",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations.18f62b0fced217e6",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6944",
+                "uid": "947a93d3-8c40-4488-9f51-495dd067aa31"
+            },
+            "reason": "TrafficWeightUpdated",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:14:08Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6941",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:14:08Z",
+            "message": "Rollout step 3/5 completed (setWeight: 50)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:14:08Z",
+                "name": "reservations.18f62b0fcee0c4c7",
+                "namespace": "reservations-recette",
+                "resourceVersion": "6946",
+                "uid": "2bad9918-cba8-4ddd-be51-0f881fa1edf1"
+            },
+            "reason": "RolloutStepCompleted",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:15:41Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7171",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:15:41Z",
+            "message": "Scaled down ReplicaSet reservations-7b9ccfcdc8 (revision 2) from 1 to 0",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:15:41Z",
+                "name": "reservations.18f62b2572b910e2",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7207",
+                "uid": "f1320ed2-dd32-434c-b5c8-ef992d833f63"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:17:19Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7216",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:19Z",
+            "message": "Step Analysis Run 'reservations-6b67dfbc5-4-1' Status New: 'Failed' Previous: 'Running'",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:17:19Z",
+                "name": "reservations.18f62b3c44ba840a",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7377",
+                "uid": "a81a78ca-d216-4a7d-a7d8-ce7959498d07"
+            },
+            "reason": "AnalysisRunFailed",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-30T23:17:19Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7216",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-30T23:17:19Z",
+            "message": "Rollout aborted update to revision 4: Step-based analysis phase error/failed: Metric \"candidate-avg-latency-seconds\" assessed Failed due to failed (1) \u003e failureLimit (0)",
+            "metadata": {
+                "creationTimestamp": "2026-12-30T23:17:19Z",
+                "name": "reservations.18f62b3c4554039c",
+                "namespace": "reservations-recette",
+                "resourceVersion": "7378",
+                "uid": "4fc5e078-3384-47fd-9422-aa6604c1efcf"
+            },
+            "reason": "RolloutAborted",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-31T00:22:34Z",
+            "involvedObject": {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "kind": "Rollout",
+                "name": "reservations",
+                "namespace": "reservations-recette",
+                "resourceVersion": "9956",
+                "uid": "44d68c5f-8a94-4994-b082-d3cd3863de4b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-31T00:22:34Z",
+            "message": "Rollout resource added to informer: reservations-recette/reservations",
+            "metadata": {
+                "creationTimestamp": "2026-12-31T00:22:34Z",
+                "name": "reservations.18f62ecbf09e81b4",
+                "namespace": "reservations-recette",
+                "resourceVersion": "11230",
+                "uid": "630952dc-3c61-486c-925c-65a3c0b68fca"
+            },
+            "reason": "RolloutAddedToInformer",
+            "reportingComponent": "rollouts-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "rollouts-controller"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

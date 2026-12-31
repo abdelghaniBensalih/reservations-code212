@@ -1,0 +1,14 @@
+9a6eb15 HEAD@{2026-12-31T00:25:05+00:00}: rebase (finish): returning to refs/heads/feature/chantier-06-delivery-metrics
+9a6eb15 HEAD@{2026-12-31T00:25:05+00:00}: rebase (start): checkout origin/main
+1a1a337 HEAD@{2026-12-31T00:24:56+00:00}: checkout: moving from main to feature/chantier-06-delivery-metrics
+9a6eb15 HEAD@{2026-12-31T00:24:33+00:00}: pull origin main: Fast-forward
+1a1a337 HEAD@{2026-12-31T00:24:27+00:00}: checkout: moving from feature/chantier-05-progressive-delivery to main
+9539b73 HEAD@{2026-12-30T23:23:07+00:00}: commit: feat: implement chantier 05 progressive delivery
+bc22c14 HEAD@{2026-12-30T23:23:00+00:00}: rebase (finish): returning to refs/heads/feature/chantier-05-progressive-delivery
+bc22c14 HEAD@{2026-12-30T23:23:00+00:00}: rebase (start): checkout origin/main
+1a1a337 HEAD@{2026-12-30T23:22:52+00:00}: checkout: moving from feature/chantier-05-progressive-delivery to feature/chantier-05-progressive-delivery
+1a1a337 HEAD@{2026-12-30T22:59:00+00:00}: checkout: moving from feature/chantier-04-gitops to feature/chantier-05-progressive-delivery
+de25a23 HEAD@{2026-12-30T22:55:55+00:00}: commit: feat: implement chantier 04 GitOps deployment
+1a1a337 HEAD@{2026-12-30T22:49:53+00:00}: checkout: moving from main to feature/chantier-04-gitops
+1a1a337 HEAD@{2026-12-30T22:45:19+00:00}: checkout: moving from main to main
+1a1a337 HEAD@{2026-12-30T21:38:41+00:00}: clone: from github.com:abdelghaniBensalih/reservations-code212.git

@@ -1,0 +1,15 @@
+{
+  "metricScope": "local_maven_build_only_not_dora_lead_time",
+  "recordedAtUtc": "2026-12-31T00:39:37Z",
+  "commitSha": "9a6eb15e2dc53d1086beac9007b164bba8c5cb3a",
+  "javaVersion": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "mavenVersion": "Apache Maven 3.8.7",
+  "dockerNote": "Testcontainers PostgreSQL 16-alpine runs during JdbcSubmissionRepositoryTest in both variants.",
+  "baselineCommand": "mvn -B -U clean verify",
+  "baselineCacheState": "warm_local_m2_force_update_online (-U forces remote metadata re-checks on every run)",
+  "improvedCommand": "mvn -B clean verify",
+  "improvedCacheState": "warm_local_m2_cached_metadata_online (reuses cached Maven metadata while keeping CycloneDX makeBom active; -o is NOT used because makeBom skips offline)",
+  "pairs": 3,
+  "warmupExcludedFromStats": true,
+  "totalRunsRecorded": 7
+}

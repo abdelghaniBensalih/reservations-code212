@@ -1,0 +1,76 @@
+{
+  "metricScope": "local_maven_build_only_not_dora_lead_time",
+  "doraLeadTimeSubstitute": false,
+  "deploymentFrequency": null,
+  "deploymentFrequencyReason": "Local Maven builds do not deploy to recette; deployment frequency is computed separately from verified READY deployment events.",
+  "inputCsv": "chantier-06/data/actual/maven_benchmark_runs_offline_sbom_skipped.csv",
+  "metadata": {
+    "metricScope": "local_maven_build_only_not_dora_lead_time",
+    "recordedAtUtc": "2026-12-31T00:36:02Z",
+    "commitSha": "9a6eb15e2dc53d1086beac9007b164bba8c5cb3a",
+    "javaVersion": "openjdk version \"21.0.13.1\" 2026-11-17",
+    "mavenVersion": "\u001b[1mApache Maven 3.8.7\u001b[m",
+    "dockerNote": "Testcontainers PostgreSQL 16-alpine runs during JdbcSubmissionRepositoryTest in both variants.",
+    "baselineCommand": "mvn -B -U clean verify",
+    "baselineCacheState": "warm_local_m2_force_update_online (-U checks remote metadata; falls back or downloads updates)",
+    "improvedCommand": "mvn -B -o -T 1C clean verify",
+    "improvedCacheState": "warm_local_m2_offline_parallel (-o skips remote metadata checks; -T 1C enables 1 thread per core)",
+    "pairs": 3,
+    "warmupExcludedFromStats": true,
+    "totalRunsRecorded": 7
+  },
+  "warmupRunsExcluded": 1,
+  "failedRunsExcluded": [],
+  "outputsEquivalent": false,
+  "baseline": {
+    "runs": {
+      "count": 3,
+      "minSeconds": 21.477,
+      "medianSeconds": 21.564,
+      "meanSeconds": 21.843,
+      "maxSeconds": 22.487,
+      "stdevSeconds": 0.56
+    },
+    "cacheStates": [
+      "warm_local_m2_force_update_online"
+    ],
+    "outputSignatures": [
+      {
+        "testsRun": "16",
+        "jarGenerated": "True",
+        "sbomGenerated": "True"
+      }
+    ]
+  },
+  "improved": {
+    "runs": {
+      "count": 3,
+      "minSeconds": 17.45,
+      "medianSeconds": 18.612,
+      "meanSeconds": 18.406,
+      "maxSeconds": 19.156,
+      "stdevSeconds": 0.871
+    },
+    "cacheStates": [
+      "warm_local_m2_offline_parallel"
+    ],
+    "outputSignatures": [
+      {
+        "testsRun": "16",
+        "jarGenerated": "True",
+        "sbomGenerated": "False"
+      }
+    ]
+  },
+  "comparison": {
+    "meanDeltaSeconds": -3.437,
+    "meanDeltaPercent": -15.74,
+    "improvementSupportedByMeasurements": false
+  },
+  "sampleLimitations": [
+    "OUTPUT PARITY FAILURE: baseline and improved runs did not produce identical test/JAR/SBOM outputs; speedup must NOT be claimed as an equivalent improvement.",
+    "Small local sample size (single developer workstation, warm ~/.m2 cache).",
+    "Single-module Maven project with Testcontainers PostgreSQL startup dominating mvn verify time.",
+    "Does not measure Jenkins queue time, Docker build/push, Argo CD sync, or Kubernetes rollout readiness."
+  ]
+}
