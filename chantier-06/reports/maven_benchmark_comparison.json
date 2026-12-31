@@ -1,0 +1,75 @@
+{
+  "metricScope": "local_maven_build_only_not_dora_lead_time",
+  "doraLeadTimeSubstitute": false,
+  "deploymentFrequency": null,
+  "deploymentFrequencyReason": "Local Maven builds do not deploy to recette; deployment frequency is computed separately from verified READY deployment events.",
+  "inputCsv": "chantier-06/data/actual/maven_benchmark_runs.csv",
+  "metadata": {
+    "metricScope": "local_maven_build_only_not_dora_lead_time",
+    "recordedAtUtc": "2026-12-31T00:39:37Z",
+    "commitSha": "9a6eb15e2dc53d1086beac9007b164bba8c5cb3a",
+    "javaVersion": "openjdk version \"21.0.13.1\" 2026-11-17",
+    "mavenVersion": "Apache Maven 3.8.7",
+    "dockerNote": "Testcontainers PostgreSQL 16-alpine runs during JdbcSubmissionRepositoryTest in both variants.",
+    "baselineCommand": "mvn -B -U clean verify",
+    "baselineCacheState": "warm_local_m2_force_update_online (-U forces remote metadata re-checks on every run)",
+    "improvedCommand": "mvn -B clean verify",
+    "improvedCacheState": "warm_local_m2_cached_metadata_online (reuses cached Maven metadata while keeping CycloneDX makeBom active; -o is NOT used because makeBom skips offline)",
+    "pairs": 3,
+    "warmupExcludedFromStats": true,
+    "totalRunsRecorded": 7
+  },
+  "warmupRunsExcluded": 1,
+  "failedRunsExcluded": [],
+  "outputsEquivalent": true,
+  "baseline": {
+    "runs": {
+      "count": 3,
+      "minSeconds": 21.64,
+      "medianSeconds": 22.74,
+      "meanSeconds": 22.637,
+      "maxSeconds": 23.531,
+      "stdevSeconds": 0.95
+    },
+    "cacheStates": [
+      "warm_local_m2_force_update_online"
+    ],
+    "outputSignatures": [
+      {
+        "testsRun": "16",
+        "jarGenerated": "True",
+        "sbomGenerated": "True"
+      }
+    ]
+  },
+  "improved": {
+    "runs": {
+      "count": 3,
+      "minSeconds": 22.195,
+      "medianSeconds": 23.523,
+      "meanSeconds": 23.602,
+      "maxSeconds": 25.087,
+      "stdevSeconds": 1.448
+    },
+    "cacheStates": [
+      "warm_local_m2_cached_metadata_online"
+    ],
+    "outputSignatures": [
+      {
+        "testsRun": "16",
+        "jarGenerated": "True",
+        "sbomGenerated": "True"
+      }
+    ]
+  },
+  "comparison": {
+    "meanDeltaSeconds": 0.965,
+    "meanDeltaPercent": 4.26,
+    "improvementSupportedByMeasurements": false
+  },
+  "sampleLimitations": [
+    "Small local sample size (single developer workstation, warm ~/.m2 cache).",
+    "Single-module Maven project with Testcontainers PostgreSQL startup dominating mvn verify time.",
+    "Does not measure Jenkins queue time, Docker build/push, Argo CD sync, or Kubernetes rollout readiness."
+  ]
+}

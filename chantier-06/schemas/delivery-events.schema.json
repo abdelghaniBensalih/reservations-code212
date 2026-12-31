@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code212.uca.ma/schemas/delivery-events.schema.json",
+  "title": "Code 212 Chantier 06 Delivery Event Record",
+  "description": "Canonical per-revision delivery event schema associating commit, build, deployment, and READY state in ISO 8601 UTC. Compatible with Chantier 02 Submission (project, revision, commitSha, status, buildNumber, imageDigest) and Chantier 03 target/provenance.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "projectId",
+    "revision",
+    "commitSha",
+    "commitTimestamp",
+    "buildNumber",
+    "buildTimestamp",
+    "deploymentTimestamp",
+    "readyTimestamp",
+    "deploymentStatus"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Maps to Submission.project (e.g., code212 or reservations-code212)."
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Logical release/revision identifier shared across commit, build, and deployment (e.g., V1, V2, rollout-rev-1)."
+    },
+    "commitSha": {
+      "type": ["string", "null"],
+      "pattern": "^([0-9a-fA-F]{40}|[0-9a-fA-F]{64})$",
+      "description": "Full Git commit SHA (40 or 64 hex chars). Null/empty ONLY for exported runtime records lacking a verified Git link."
+    },
+    "commitTimestamp": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of the commit (YYYY-MM-DDTHH:MM:SSZ)."
+    },
+    "buildNumber": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Positive Jenkins build number. Null/empty if not built by or not linked to Jenkins."
+    },
+    "buildTimestamp": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the build completed."
+    },
+    "deploymentTimestamp": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when deployment to recette started."
+    },
+    "readyTimestamp": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the revision reached verified READY state in recette."
+    },
+    "deploymentStatus": {
+      "type": "string",
+      "enum": [
+        "VERIFYING",
+        "TO_FIX",
+        "VERIFIED",
+        "BUILD_FAILED",
+        "DEPLOYING",
+        "READY",
+        "DEPLOY_FAILED",
+        "UNKNOWN"
+      ],
+      "description": "Delivery lifecycle status; aligns with Chantier 02 SubmissionStatus plus BUILD_FAILED/UNKNOWN for external exports."
+    },
+    "imageDigest": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Optional immutable OCI manifest digest (sha256:<64 hex>)."
+    },
+    "dataSource": {
+      "type": ["string", "null"],
+      "enum": [
+        "actual_git",
+        "actual_maven_local",
+        "actual_jenkins",
+        "actual_kubernetes",
+        "synthetic_fixture",
+        null
+      ],
+      "description": "Provenance classification ensuring genuine records and synthetic fixtures are never conflated."
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Optional human-readable provenance or traceability note."
+    }
+  }
+}

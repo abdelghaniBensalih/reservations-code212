@@ -1,0 +1,9 @@
+projectId,revision,commitSha,commitTimestamp,buildNumber,buildTimestamp,deploymentTimestamp,readyTimestamp,deploymentStatus,imageDigest,dataSource,notes
+reservations-code212,git-9a6eb15,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-30T23:23:53Z,,,,,UNKNOWN,,actual_git,Real Git commit: Merge pull request #2 from abdelghaniBensalih/feature/chantier-05-progressive-delivery
+reservations-code212,git-9539b73,9539b732c83b7ed95614407e64e416049df21d16,2026-12-30T23:23:07Z,,,,,UNKNOWN,,actual_git,Real Git commit: feat: implement chantier 05 progressive delivery
+reservations-code212,git-bc22c14,bc22c14c66795b594960a03d69778e3271253dc3,2026-12-30T23:21:15Z,,,,,UNKNOWN,,actual_git,Real Git commit: Merge pull request #1 from abdelghaniBensalih/feature/chantier-04-gitops
+reservations-code212,git-de25a23,de25a2349fc406ea31f9f267b762f4ab3099becf,2026-12-30T22:55:55Z,,,,,UNKNOWN,,actual_git,Real Git commit: feat: implement chantier 04 GitOps deployment
+reservations-code212,git-1a1a337,1a1a337aa5cda109c0390c5d60d29f17a1defbb9,2026-12-30T21:34:17Z,,,,,UNKNOWN,,actual_git,Real Git commit: Contrôler la provenance de l’image
+reservations-code212,git-fcda858,fcda8581c6e254841d53f6dd1829543493e735f1,2026-12-30T21:17:03Z,,,,,UNKNOWN,,actual_git,Real Git commit: Vérifier le contrat du résultat de build
+reservations-code212,git-d2661b4,d2661b47a75ae6b66f281f9fa514cbccd3032c74,2026-12-30T20:29:02Z,,,,,UNKNOWN,,actual_git,Real Git commit: Persister et tester avec PostgreSQL
+reservations-code212,git-cf52db0,cf52db05e14cdceb65689b18d068e3a3e0c580a2,2026-12-30T20:26:55Z,,,,,UNKNOWN,,actual_git,Real Git commit: first commit

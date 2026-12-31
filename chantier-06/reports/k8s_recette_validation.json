@@ -1,0 +1,112 @@
+{
+  "inputFile": "chantier-06/data/actual/k8s_recette_events.csv",
+  "sourceFormat": "canonical",
+  "validRecords": 5,
+  "duplicatesRemoved": 0,
+  "warnings": [],
+  "errors": [],
+  "leadTimeIncluded": [],
+  "leadTimeExcluded": [
+    {
+      "projectId": "reservations-recette",
+      "revision": "deploy-placeholder-576f476946",
+      "commitSha": null,
+      "buildNumber": null,
+      "deploymentStatus": "DEPLOY_FAILED",
+      "commitTimestamp": null,
+      "buildTimestamp": null,
+      "deploymentTimestamp": "2026-12-30T22:58:18Z",
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_kubernetes",
+      "exclusionReasons": [
+        "deployment_failed",
+        "missing_commitSha",
+        "missing_commitTimestamp",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-recette",
+      "revision": "rollout-rev-1-74d5c4f75d",
+      "commitSha": null,
+      "buildNumber": null,
+      "deploymentStatus": "READY",
+      "commitTimestamp": null,
+      "buildTimestamp": null,
+      "deploymentTimestamp": "2026-12-30T23:10:37Z",
+      "readyTimestamp": "2026-12-30T23:10:43Z",
+      "imageDigest": "sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b",
+      "dataSource": "actual_kubernetes",
+      "exclusionReasons": [
+        "missing_commitSha",
+        "missing_commitTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-recette",
+      "revision": "rollout-rev-2-7b9ccfcdc8",
+      "commitSha": null,
+      "buildNumber": null,
+      "deploymentStatus": "VERIFIED",
+      "commitTimestamp": null,
+      "buildTimestamp": null,
+      "deploymentTimestamp": "2026-12-30T23:12:01Z",
+      "readyTimestamp": null,
+      "imageDigest": "sha256:82b4c761829aa346a5105db430e2c1c94f13c9a281dd50f4d7491e4d39994e80",
+      "dataSource": "actual_kubernetes",
+      "exclusionReasons": [
+        "not_ready:VERIFIED",
+        "missing_commitSha",
+        "missing_commitTimestamp",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-recette",
+      "revision": "rollout-rev-3-74d5c4f75d",
+      "commitSha": null,
+      "buildNumber": null,
+      "deploymentStatus": "READY",
+      "commitTimestamp": null,
+      "buildTimestamp": null,
+      "deploymentTimestamp": "2026-12-30T23:15:09Z",
+      "readyTimestamp": "2026-12-30T23:15:11Z",
+      "imageDigest": "sha256:88c73515f9749f8aa64dcdb4668c9a20c3190e30e0dd2b35d66a3267cacad64b",
+      "dataSource": "actual_kubernetes",
+      "exclusionReasons": [
+        "missing_commitSha",
+        "missing_commitTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-recette",
+      "revision": "rollout-rev-4-6b67dfbc5",
+      "commitSha": null,
+      "buildNumber": null,
+      "deploymentStatus": "DEPLOY_FAILED",
+      "commitTimestamp": null,
+      "buildTimestamp": null,
+      "deploymentTimestamp": "2026-12-30T23:15:11Z",
+      "readyTimestamp": null,
+      "imageDigest": "sha256:ac5d385f311d8371fb12ca676df716c3406a3d1a9465fc576b1c732b44656470",
+      "dataSource": "actual_kubernetes",
+      "exclusionReasons": [
+        "deployment_failed",
+        "missing_commitSha",
+        "missing_commitTimestamp",
+        "missing_readyTimestamp"
+      ]
+    }
+  ],
+  "leadTimeSummary": {
+    "count": 0,
+    "minMinutes": null,
+    "medianMinutes": null,
+    "averageMinutes": null,
+    "maxMinutes": null,
+    "minSeconds": null,
+    "averageSeconds": null,
+    "maxSeconds": null
+  }
+}

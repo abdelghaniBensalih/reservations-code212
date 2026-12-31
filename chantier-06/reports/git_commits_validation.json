@@ -1,0 +1,157 @@
+{
+  "inputFile": "chantier-06/data/actual/git_commits_events.csv",
+  "sourceFormat": "canonical",
+  "validRecords": 8,
+  "duplicatesRemoved": 0,
+  "warnings": [],
+  "errors": [],
+  "leadTimeIncluded": [],
+  "leadTimeExcluded": [
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-9a6eb15",
+      "commitSha": "9a6eb15e2dc53d1086beac9007b164bba8c5cb3a",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T23:23:53Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-9539b73",
+      "commitSha": "9539b732c83b7ed95614407e64e416049df21d16",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T23:23:07Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-bc22c14",
+      "commitSha": "bc22c14c66795b594960a03d69778e3271253dc3",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T23:21:15Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-de25a23",
+      "commitSha": "de25a2349fc406ea31f9f267b762f4ab3099becf",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T22:55:55Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-1a1a337",
+      "commitSha": "1a1a337aa5cda109c0390c5d60d29f17a1defbb9",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T21:34:17Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-fcda858",
+      "commitSha": "fcda8581c6e254841d53f6dd1829543493e735f1",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T21:17:03Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-d2661b4",
+      "commitSha": "d2661b47a75ae6b66f281f9fa514cbccd3032c74",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T20:29:02Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "reservations-code212",
+      "revision": "git-cf52db0",
+      "commitSha": "cf52db05e14cdceb65689b18d068e3a3e0c580a2",
+      "buildNumber": null,
+      "deploymentStatus": "UNKNOWN",
+      "commitTimestamp": "2026-12-30T20:26:55Z",
+      "buildTimestamp": null,
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "actual_git",
+      "exclusionReasons": [
+        "not_ready:UNKNOWN",
+        "missing_readyTimestamp"
+      ]
+    }
+  ],
+  "leadTimeSummary": {
+    "count": 0,
+    "minMinutes": null,
+    "medianMinutes": null,
+    "averageMinutes": null,
+    "maxMinutes": null,
+    "minSeconds": null,
+    "averageSeconds": null,
+    "maxSeconds": null
+  }
+}

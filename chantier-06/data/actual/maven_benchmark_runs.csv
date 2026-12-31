@@ -1,0 +1,8 @@
+run,variant,metricScope,commitSha,startedAtUtc,durationSeconds,exitCode,testsRun,testsFailed,jarGenerated,sbomGenerated,mavenDownloads,cacheState,command
+0,warmup,local_maven_build_only_not_dora_lead_time,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-31T00:36:56Z,21.96,0,16,0,True,True,0,warm_local_m2_online_default,mvn -B clean verify
+1,baseline,local_maven_build_only_not_dora_lead_time,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-31T00:37:18Z,21.64,0,16,0,True,True,0,warm_local_m2_force_update_online,mvn -B -U clean verify
+2,improved,local_maven_build_only_not_dora_lead_time,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-31T00:37:40Z,23.523,0,16,0,True,True,0,warm_local_m2_cached_metadata_online,mvn -B clean verify
+3,improved,local_maven_build_only_not_dora_lead_time,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-31T00:38:03Z,22.195,0,16,0,True,True,0,warm_local_m2_cached_metadata_online,mvn -B clean verify
+4,baseline,local_maven_build_only_not_dora_lead_time,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-31T00:38:25Z,22.74,0,16,0,True,True,0,warm_local_m2_force_update_online,mvn -B -U clean verify
+5,baseline,local_maven_build_only_not_dora_lead_time,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-31T00:38:48Z,23.531,0,16,0,True,True,0,warm_local_m2_force_update_online,mvn -B -U clean verify
+6,improved,local_maven_build_only_not_dora_lead_time,9a6eb15e2dc53d1086beac9007b164bba8c5cb3a,2026-12-31T00:39:12Z,25.087,0,16,0,True,True,0,warm_local_m2_cached_metadata_online,mvn -B clean verify

@@ -1,0 +1,71 @@
+{
+  "inputFile": "chantier-06/data/fixtures/synthetic_validation_example.csv",
+  "sourceFormat": "canonical",
+  "validRecords": 3,
+  "duplicatesRemoved": 0,
+  "warnings": [],
+  "errors": [],
+  "leadTimeIncluded": [
+    {
+      "projectId": "code212-fixture",
+      "revision": "V2",
+      "commitSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "buildNumber": 2,
+      "deploymentStatus": "READY",
+      "commitTimestamp": "2026-12-15T08:20:00Z",
+      "buildTimestamp": "2026-12-15T08:25:00Z",
+      "deploymentTimestamp": "2026-12-15T08:31:00Z",
+      "readyTimestamp": "2026-12-15T08:33:00Z",
+      "imageDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dataSource": "synthetic_fixture",
+      "leadTimeSeconds": 780.0,
+      "leadTimeMinutes": 13.0
+    }
+  ],
+  "leadTimeExcluded": [
+    {
+      "projectId": "code212-fixture",
+      "revision": "V1",
+      "commitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "buildNumber": 1,
+      "deploymentStatus": "BUILD_FAILED",
+      "commitTimestamp": "2026-12-15T08:00:00Z",
+      "buildTimestamp": "2026-12-15T08:03:00Z",
+      "deploymentTimestamp": null,
+      "readyTimestamp": null,
+      "imageDigest": null,
+      "dataSource": "synthetic_fixture",
+      "exclusionReasons": [
+        "build_not_passed:BUILD_FAILED",
+        "missing_readyTimestamp"
+      ]
+    },
+    {
+      "projectId": "code212-fixture",
+      "revision": "V3",
+      "commitSha": "cccccccccccccccccccccccccccccccccccccccc",
+      "buildNumber": 3,
+      "deploymentStatus": "DEPLOY_FAILED",
+      "commitTimestamp": "2026-12-15T10:00:00Z",
+      "buildTimestamp": "2026-12-15T10:05:00Z",
+      "deploymentTimestamp": "2026-12-15T10:08:00Z",
+      "readyTimestamp": null,
+      "imageDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "dataSource": "synthetic_fixture",
+      "exclusionReasons": [
+        "deployment_failed",
+        "missing_readyTimestamp"
+      ]
+    }
+  ],
+  "leadTimeSummary": {
+    "count": 1,
+    "minSeconds": 780.0,
+    "averageSeconds": 780.0,
+    "maxSeconds": 780.0,
+    "minMinutes": 13.0,
+    "medianMinutes": 13.0,
+    "averageMinutes": 13.0,
+    "maxMinutes": 13.0
+  }
+}
