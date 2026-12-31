@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 445" width="860" height="445" font-family="Liberation Sans, DejaVu Sans, sans-serif">
+<title>Architecture réelle du projet Code 212</title>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A5A6A"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6B9E"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#237A4B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B23030"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E14"/>
+  </marker>
+</defs>
+<rect width="860" height="445" fill="#FFFFFF"/>
+
+<text x="20" y="24" font-size="13.5" font-weight="bold" fill="#16324F">Architecture implémentée — Code 212 (reservations-code212)</text>
+<text x="20" y="39" font-size="8.8" fill="#6E7F91">Distinction des environnements : développement local, pipeline CI Jenkins (déclaratif), cluster Kubernetes recette (Minikube) et métriques Chantier 06</text>
+<rect x="18" y="60" width="210" height="240" rx="7" fill="#F2F5F9" stroke="#16324F" stroke-width="1.3"/>
+<rect x="28" y="51" width="184.0" height="17" rx="3" fill="#16324F"/>
+<text x="36" y="63" font-size="8.6" font-weight="bold" fill="#FFFFFF">1. DÉVELOPPEMENT LOCAL &amp; GIT</text>
+
+<rect x="30" y="82" width="186" height="62" rx="5" fill="#FFFFFF" stroke="#16324F" stroke-width="1.3"/>
+<rect x="30" y="82" width="186" height="4" rx="2" fill="#16324F"/>
+<text x="40" y="101" font-size="9.2" font-weight="bold" fill="#16324F">Dépôt Git</text>
+<text x="39" y="113" font-size="7.8" fill="#4A5A6A">reservations-code212</text>
+<text x="39" y="123.7" font-size="7.8" fill="#4A5A6A">Java 17 (JDK 21 local), Maven 3.8.7</text>
+<text x="39" y="134.4" font-size="7.8" fill="#4A5A6A">8 commits exportés (cf52db0 → 9a6eb15)</text>
+<rect x="161" y="91" width="48" height="13" rx="6.5" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="185.0" y="100.1" font-size="6.5" font-weight="bold" fill="#237A4B" text-anchor="middle">Réel</text>
+
+<rect x="30" y="155" width="186" height="66" rx="5" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1.3"/>
+<rect x="30" y="155" width="186" height="4" rx="2" fill="#2E6B9E"/>
+<text x="40" y="174" font-size="9.2" font-weight="bold" fill="#16324F">App Java 17</text>
+<text x="39" y="186" font-size="7.8" fill="#4A5A6A">HttpServer JDK pur (:8080)</text>
+<text x="39" y="196.7" font-size="7.8" fill="#4A5A6A">Routes : /health, /materiels, /reservations</text>
+<text x="39" y="207.39999999999998" font-size="7.8" fill="#4A5A6A">ServiceReservations en mémoire</text>
+<rect x="161" y="164" width="48" height="13" rx="6.5" fill="#2E6B9E" fill-opacity="0.14" stroke="#2E6B9E" stroke-width="0.8"/>
+<text x="185.0" y="173.1" font-size="6.5" font-weight="bold" fill="#2E6B9E" text-anchor="middle">16/16 OK</text>
+
+<rect x="30" y="232" width="186" height="56" rx="5" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1.3"/>
+<rect x="30" y="232" width="186" height="4" rx="2" fill="#2E6B9E"/>
+<text x="40" y="251" font-size="9.2" font-weight="bold" fill="#16324F">Tests Maven</text>
+<text x="39" y="263" font-size="7.8" fill="#4A5A6A">Flyway + Testcontainers PostgreSQL 16</text>
+<text x="39" y="273.7" font-size="7.8" fill="#4A5A6A">Pact JVM 4.6.17 (consumer + provider)</text>
+<rect x="161" y="241" width="48" height="13" rx="6.5" fill="#2E6B9E" fill-opacity="0.14" stroke="#2E6B9E" stroke-width="0.8"/>
+<text x="185.0" y="250.1" font-size="6.5" font-weight="bold" fill="#2E6B9E" text-anchor="middle">Local</text>
+
+<rect x="248" y="60" width="248" height="240" rx="7" fill="#FDF9F3" stroke="#B86E14" stroke-width="1.3" stroke-dasharray="5,3"/>
+<rect x="258" y="51" width="178.0" height="17" rx="3" fill="#B86E14"/>
+<text x="266" y="63" font-size="8.6" font-weight="bold" fill="#FFFFFF">2. CI JENKINS (JENKINSFILE)</text>
+
+<rect x="260" y="82" width="224" height="58" rx="5" fill="#FFFFFF" stroke="#B86E14" stroke-width="1.3"/>
+<rect x="260" y="82" width="224" height="4" rx="2" fill="#B86E14"/>
+<text x="270" y="101" font-size="9.2" font-weight="bold" fill="#16324F">Chantier 01 — PostgreSQL</text>
+<text x="269" y="113" font-size="7.8" fill="#4A5A6A">Flyway V1__create_submissions.sql</text>
+<text x="269" y="123.7" font-size="7.8" fill="#4A5A6A">JdbcSubmissionRepository + JUnit XML</text>
+<text x="269" y="134.4" font-size="7.8" fill="#4A5A6A">Blocage CI si erreur SQL / test rouge</text>
+<rect x="422.0" y="91" width="55.0" height="13" rx="6.5" fill="#B86E14" fill-opacity="0.14" stroke="#B86E14" stroke-width="0.8"/>
+<text x="449.5" y="100.1" font-size="6.5" font-weight="bold" fill="#B86E14" text-anchor="middle">Config. CI</text>
+
+<rect x="260" y="149" width="224" height="56" rx="5" fill="#FFFFFF" stroke="#B86E14" stroke-width="1.3"/>
+<rect x="260" y="149" width="224" height="4" rx="2" fill="#B86E14"/>
+<text x="270" y="168" font-size="9.2" font-weight="bold" fill="#16324F">Chantier 02 — Pact</text>
+<text x="269" y="180" font-size="7.8" fill="#4A5A6A">GET /build-result?commit=&amp;buildNumber=</text>
+<text x="269" y="190.7" font-size="7.8" fill="#4A5A6A">SIMULATE_MISSING_COMMIT (-Ppact-...)</text>
+<rect x="422.0" y="158" width="55.0" height="13" rx="6.5" fill="#B86E14" fill-opacity="0.14" stroke="#B86E14" stroke-width="0.8"/>
+<text x="449.5" y="167.1" font-size="6.5" font-weight="bold" fill="#B86E14" text-anchor="middle">Config. CI</text>
+
+<rect x="260" y="214" width="224" height="74" rx="5" fill="#FFFFFF" stroke="#B86E14" stroke-width="1.3"/>
+<rect x="260" y="214" width="224" height="4" rx="2" fill="#B86E14"/>
+<text x="270" y="233" font-size="9.2" font-weight="bold" fill="#16324F">Chantier 03 — Image/SBOM</text>
+<text x="269" y="245" font-size="7.8" fill="#4A5A6A">Dockerfile (eclipse-temurin:17-jre)</text>
+<text x="269" y="255.7" font-size="7.8" fill="#4A5A6A">CycloneDX 2.9.1 → target/bom.json (9 lib.)</text>
+<text x="269" y="266.4" font-size="7.8" fill="#4A5A6A">target/provenance.json (docker-image-id)</text>
+<text x="269" y="277.09999999999997" font-size="7.8" fill="#4A5A6A">SIMULATE_DIFFERENT_IMAGE → refus</text>
+<rect x="429" y="223" width="48" height="13" rx="6.5" fill="#B86E14" fill-opacity="0.14" stroke="#B86E14" stroke-width="0.8"/>
+<text x="453.0" y="232.1" font-size="6.5" font-weight="bold" fill="#B86E14" text-anchor="middle">Simulé</text>
+
+<rect x="516" y="60" width="326" height="240" rx="7" fill="#F2F9F8" stroke="#1B8A7F" stroke-width="1.3"/>
+<rect x="526" y="51" width="208.0" height="17" rx="3" fill="#1B8A7F"/>
+<text x="534" y="63" font-size="8.6" font-weight="bold" fill="#FFFFFF">3. KUBERNETES RECETTE (MINIKUBE)</text>
+
+<rect x="528" y="82" width="145" height="62" rx="5" fill="#FFFFFF" stroke="#1B8A7F" stroke-width="1.3"/>
+<rect x="528" y="82" width="145" height="4" rx="2" fill="#1B8A7F"/>
+<text x="538" y="101" font-size="9.2" font-weight="bold" fill="#16324F">Registre OCI</text>
+<text x="537" y="113" font-size="7.8" fill="#4A5A6A">localhost:5000 (Minikube)</text>
+<text x="537" y="123.7" font-size="7.8" fill="#4A5A6A">v2, v3-healthy, v3-degraded</text>
+<text x="537" y="134.4" font-size="7.8" fill="#4A5A6A">Digests @sha256: réels</text>
+<rect x="618" y="91" width="48" height="13" rx="6.5" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="642.0" y="100.1" font-size="6.5" font-weight="bold" fill="#237A4B" text-anchor="middle">Réel</text>
+
+<rect x="685" y="82" width="145" height="62" rx="5" fill="#FFFFFF" stroke="#B23030" stroke-width="1.3"/>
+<rect x="685" y="82" width="145" height="4" rx="2" fill="#B23030"/>
+<text x="695" y="101" font-size="9.2" font-weight="bold" fill="#16324F">Argo CD</text>
+<text x="694" y="113" font-size="7.8" fill="#4A5A6A">2 manifestes Application</text>
+<text x="694" y="123.7" font-size="7.8" fill="#4A5A6A">prune + selfHeal</text>
+<text x="694" y="134.4" font-size="7.8" fill="#4A5A6A">items: [] dans le cluster</text>
+<rect x="775" y="91" width="48" height="13" rx="6.5" fill="#B23030" fill-opacity="0.14" stroke="#B23030" stroke-width="0.8"/>
+<text x="799.0" y="100.1" font-size="6.5" font-weight="bold" fill="#B23030" text-anchor="middle">0 app</text>
+
+<rect x="528" y="156" width="302" height="68" rx="5" fill="#FFFFFF" stroke="#1B8A7F" stroke-width="1.3"/>
+<rect x="528" y="156" width="302" height="4" rx="2" fill="#1B8A7F"/>
+<text x="538" y="175" font-size="9.2" font-weight="bold" fill="#16324F">Chantier 05 — Argo Rollouts + NGINX Ingress</text>
+<text x="537" y="187" font-size="7.8" fill="#4A5A6A">Wrapper Java 17 (GET /metrics, /version, X-App-Version)</text>
+<text x="537" y="197.7" font-size="7.8" fill="#4A5A6A">Ingress canary : 10% → AnalysisTemplate → 50% → 100%</text>
+<text x="537" y="208.39999999999998" font-size="7.8" fill="#4A5A6A">Services : stable, canary, metrics (headless)</text>
+<rect x="775" y="165" width="48" height="13" rx="6.5" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="799.0" y="174.1" font-size="6.5" font-weight="bold" fill="#237A4B" text-anchor="middle">Cluster</text>
+
+<rect x="528" y="234" width="302" height="54" rx="5" fill="#FFFFFF" stroke="#1B8A7F" stroke-width="1.3"/>
+<rect x="528" y="234" width="302" height="4" rx="2" fill="#1B8A7F"/>
+<text x="538" y="253" font-size="9.2" font-weight="bold" fill="#16324F">Prometheus v3.17.0 (monitoring)</text>
+<text x="537" y="265" font-size="7.8" fill="#4A5A6A">ServiceMonitor (interval 10s, label release: monitoring)</text>
+<text x="537" y="275.7" font-size="7.8" fill="#4A5A6A">Seuil : ≥ 20 req candidate &amp; latence moy. ≤ 500 ms (2m)</text>
+<rect x="775" y="243" width="48" height="13" rx="6.5" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="799.0" y="252.1" font-size="6.5" font-weight="bold" fill="#237A4B" text-anchor="middle">Cluster</text>
+
+<rect x="18" y="318" width="824" height="92" rx="7" fill="#F4F6FA" stroke="#16324F" stroke-width="1.3"/>
+<rect x="28" y="309" width="412.0" height="17" rx="3" fill="#16324F"/>
+<text x="36" y="321" font-size="8.6" font-weight="bold" fill="#FFFFFF">4. CHANTIER 06 — COLLECTE &amp; MÉTRIQUES DE LIVRAISON (PYTHON STDLIB)</text>
+
+<rect x="32" y="338" width="185" height="58" rx="5" fill="#FFFFFF" stroke="#16324F" stroke-width="1.3"/>
+<rect x="32" y="338" width="185" height="4" rx="2" fill="#16324F"/>
+<text x="42" y="357" font-size="9.2" font-weight="bold" fill="#16324F">Sources réelles</text>
+<text x="41" y="369" font-size="7.8" fill="#4A5A6A">git_commits_events.csv (8 commits)</text>
+<text x="41" y="379.7" font-size="7.8" fill="#4A5A6A">k8s_recette_events.csv (5 révisions)</text>
+<text x="41" y="390.4" font-size="7.8" fill="#4A5A6A">maven_benchmark_runs.csv (n=3 paires)</text>
+<rect x="162" y="347" width="48" height="13" rx="6.5" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="186.0" y="356.1" font-size="6.5" font-weight="bold" fill="#237A4B" text-anchor="middle">Réel</text>
+
+<rect x="238" y="338" width="195" height="58" rx="5" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1.3"/>
+<rect x="238" y="338" width="195" height="4" rx="2" fill="#2E6B9E"/>
+<text x="248" y="357" font-size="9.2" font-weight="bold" fill="#16324F">Validation &amp; tests</text>
+<text x="247" y="369" font-size="7.8" fill="#4A5A6A">delivery-events.schema.json</text>
+<text x="247" y="379.7" font-size="7.8" fill="#4A5A6A">Conversion UTC + déduplication</text>
+<text x="247" y="390.4" font-size="7.8" fill="#4A5A6A">12 tests unittest OK (0,017 s)</text>
+<rect x="378" y="347" width="48" height="13" rx="6.5" fill="#2E6B9E" fill-opacity="0.14" stroke="#2E6B9E" stroke-width="0.8"/>
+<text x="402.0" y="356.1" font-size="6.5" font-weight="bold" fill="#2E6B9E" text-anchor="middle">12/12 OK</text>
+
+<rect x="454" y="338" width="180" height="58" rx="5" fill="#FFFFFF" stroke="#B86E14" stroke-width="1.3"/>
+<rect x="454" y="338" width="180" height="4" rx="2" fill="#B86E14"/>
+<text x="464" y="357" font-size="9.2" font-weight="bold" fill="#16324F">Fixture test</text>
+<text x="463" y="369" font-size="7.8" fill="#4A5A6A">synthetic_validation_example.csv</text>
+<text x="463" y="379.7" font-size="7.8" fill="#4A5A6A">Test logiciel uniquement (V2 = 13 min)</text>
+<text x="463" y="390.4" font-size="7.8" fill="#4A5A6A">≠ CSV original du professeur</text>
+<rect x="567.5" y="347" width="59.5" height="13" rx="6.5" fill="#B86E14" fill-opacity="0.14" stroke="#B86E14" stroke-width="0.8"/>
+<text x="597.25" y="356.1" font-size="6.5" font-weight="bold" fill="#B86E14" text-anchor="middle">Synthétique</text>
+
+<rect x="655" y="338" width="173" height="58" rx="5" fill="#FFFFFF" stroke="#1B8A7F" stroke-width="1.3"/>
+<rect x="655" y="338" width="173" height="4" rx="2" fill="#1B8A7F"/>
+<text x="665" y="357" font-size="9.2" font-weight="bold" fill="#16324F">Rapports JSON</text>
+<text x="664" y="369" font-size="7.8" fill="#4A5A6A">Fréq. : 2 READY / 24h (reset V2)</text>
+<text x="664" y="379.7" font-size="7.8" fill="#4A5A6A">Lead time DORA : non calculable</text>
+<text x="664" y="390.4" font-size="7.8" fill="#4A5A6A">Maven : +4,26% (pas de gain)</text>
+<rect x="773" y="347" width="48" height="13" rx="6.5" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="797.0" y="356.1" font-size="6.5" font-weight="bold" fill="#237A4B" text-anchor="middle">Vérifié</text>
+
+<line x1="216" y1="112" x2="258" y2="112" stroke="#4A5A6A" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="237" y="106" font-size="7.2" fill="#6E7F91" text-anchor="middle">SCM</text>
+<line x1="484" y1="248" x2="526" y2="122" stroke="#B86E14" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-amber)"/>
+<line x1="600" y1="144" x2="600" y2="154" stroke="#1B8A7F" stroke-width="1.3" marker-end="url(#arr)"/>
+<line x1="757" y1="144" x2="757" y2="154" stroke="#B23030" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-red)"/>
+<line x1="679" y1="224" x2="679" y2="232" stroke="#1B8A7F" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="217" y1="367" x2="236" y2="367" stroke="#4A5A6A" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="433" y1="367" x2="452" y2="367" stroke="#B86E14" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr-amber)"/>
+<line x1="634" y1="367" x2="653" y2="367" stroke="#4A5A6A" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="123" y1="300" x2="123" y2="336" stroke="#4A5A6A" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+<path d="M 679 300 L 679 309 L 175 309 L 175 336" fill="none" stroke="#1B8A7F" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+<rect x="22" y="424" width="11" height="11" rx="2" fill="#237A4B" fill-opacity="0.18" stroke="#237A4B" stroke-width="1"/>
+<text x="38" y="433" font-size="8.2" fill="#4A5A6A">Réel / vérifié sur cluster ou dépôt</text>
+<rect x="228" y="424" width="11" height="11" rx="2" fill="#2E6B9E" fill-opacity="0.18" stroke="#2E6B9E" stroke-width="1"/>
+<text x="244" y="433" font-size="8.2" fill="#4A5A6A">Exécuté localement (Maven / Python)</text>
+<rect x="434" y="424" width="11" height="11" rx="2" fill="#B86E14" fill-opacity="0.18" stroke="#B86E14" stroke-width="1"/>
+<text x="450" y="433" font-size="8.2" fill="#4A5A6A">Config. CI / simulé / synthétique</text>
+<rect x="640" y="424" width="11" height="11" rx="2" fill="#B23030" fill-opacity="0.18" stroke="#B23030" stroke-width="1"/>
+<text x="656" y="433" font-size="8.2" fill="#4A5A6A">Manifeste présent, non synchronisé</text>
+</svg>

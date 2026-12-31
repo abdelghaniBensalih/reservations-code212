@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" font-family="Liberation Sans, DejaVu Sans, sans-serif">
+<title>Chantier 05 — Mesures réelles de latence et répartition du trafic</title>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A5A6A"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6B9E"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#237A4B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B23030"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E14"/>
+  </marker>
+</defs>
+<rect width="860" height="290" fill="#FFFFFF"/>
+
+<text x="20" y="23" font-size="13.2" font-weight="bold" fill="#16324F">Chantier 05 — Mesures réelles Prometheus et répartition client (cluster Minikube)</text>
+<text x="20" y="37" font-size="8.5" fill="#6E7F91">Source : AnalysisRuns live (reservations-7b9ccfcdc8-2-1 et reservations-6b67dfbc5-4-1) et docs/chantier-05-progressive-delivery.md</text>
+<rect x="16" y="50" width="425" height="233" rx="5" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="28" y="64" font-size="9.8" font-weight="bold" fill="#16324F">A. Latence moyenne mesurée par Prometheus (ms)</text>
+<line x1="58" y1="247.0" x2="423" y2="247.0" stroke="#DCE3EC" stroke-width="0.8"/>
+<text x="52" y="250.0" font-size="7.8" fill="#6E7F91" font-weight="normal" text-anchor="end">0</text>
+<line x1="58" y1="200.4" x2="423" y2="200.4" stroke="#B23030" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="52" y="203.4" font-size="7.8" fill="#B23030" font-weight="bold" text-anchor="end">500</text>
+<line x1="58" y1="153.9" x2="423" y2="153.9" stroke="#DCE3EC" stroke-width="0.8"/>
+<text x="52" y="156.9" font-size="7.8" fill="#6E7F91" font-weight="normal" text-anchor="end">1000</text>
+<line x1="58" y1="107.3" x2="423" y2="107.3" stroke="#DCE3EC" stroke-width="0.8"/>
+<text x="52" y="110.3" font-size="7.8" fill="#6E7F91" font-weight="normal" text-anchor="end">1500</text>
+<rect x="64" y="185.4" width="175" height="12" rx="2" fill="#F5F7FA" fill-opacity="0.9"/>
+<text x="67" y="194.4" font-size="7.6" font-weight="bold" fill="#B23030" text-anchor="start">Seuil AnalysisTemplate : 500 ms (0,5 s)</text>
+<rect x="84" y="244.0" width="68" height="3.0" rx="2" fill="#1B8A7F"/>
+<text x="118.0" y="229.0" font-size="8.7" font-weight="bold" fill="#1B8A7F" text-anchor="middle">0,96 ms</text>
+<text x="118.0" y="239.0" font-size="7.2" fill="#4A5A6A" text-anchor="middle">(Référence)</text>
+<text x="118.0" y="259" font-size="7.8" fill="#16324F" text-anchor="middle">V2 stable</text>
+<text x="118.0" y="269" font-size="7.8" fill="#16324F" text-anchor="middle">(74d5c4f75d)</text>
+<rect x="194" y="244.0" width="68" height="3.0" rx="2" fill="#237A4B"/>
+<text x="228.0" y="229.0" font-size="8.7" font-weight="bold" fill="#237A4B" text-anchor="middle">1,09 ms</text>
+<text x="228.0" y="239.0" font-size="7.2" fill="#4A5A6A" text-anchor="middle">(Successful)</text>
+<text x="228.0" y="259" font-size="7.8" fill="#16324F" text-anchor="middle">V3 sain</text>
+<text x="228.0" y="269" font-size="7.8" fill="#16324F" text-anchor="middle">(7b9ccfcdc8)</text>
+<rect x="304" y="107.1" width="68" height="139.9" rx="2" fill="#B23030"/>
+<text x="338.0" y="92.1" font-size="8.7" font-weight="bold" fill="#B23030" text-anchor="middle">1 502 ms</text>
+<text x="338.0" y="102.1" font-size="7.2" fill="#4A5A6A" text-anchor="middle">(Failed → Abort)</text>
+<text x="338.0" y="259" font-size="7.8" fill="#16324F" text-anchor="middle">V3 dégradé</text>
+<text x="338.0" y="269" font-size="7.8" fill="#16324F" text-anchor="middle">(6b67dfbc5)</text>
+<line x1="58" y1="247" x2="423" y2="247" stroke="#4A5A6A" stroke-width="1"/>
+<rect x="468" y="50" width="374" height="233" rx="5" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="482" y="66" font-size="9.8" font-weight="bold" fill="#16324F">B. Répartition du trafic client (via NGINX Ingress)</text>
+<text x="485" y="96" font-size="8.7" font-weight="bold" fill="#237A4B">Scénario A : V2 → V3 sain (400 req, 109,7 s, 0 erreur)</text>
+<text x="485" y="108" font-size="7.5" fill="#6E7F91">Inclut le passage de 10 % à 50 % après succès de l'AnalysisRun (22,27 req ≥ 20)</text>
+<rect x="485" y="115" width="272.9" height="28" rx="3" fill="#1B8A7F"/>
+<rect x="757.9" y="115" width="67.2" height="28" rx="3" fill="#237A4B"/>
+<text x="621.4" y="132" font-size="8.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">V2 sain : 321 (80,3 %)</text>
+<text x="791.4" y="132" font-size="7.6" font-weight="bold" fill="#FFFFFF" text-anchor="middle">V3 : 79</text>
+<text x="485" y="156" font-size="7.7" fill="#4A5A6A">Latence client moy. : V2 = 12,2 ms  |  V3 = 12,9 ms  →  Rollout promu 100 %</text>
+<text x="485" y="184" font-size="8.7" font-weight="bold" fill="#B23030">Scénario B : V2 → V3 dégradé (450 req, 109,8 s, 0 erreur)</text>
+<text x="485" y="196" font-size="7.5" fill="#6E7F91">Poids canary 10 % puis abort automatique → 0 % (37,30 req ≥ 20)</text>
+<rect x="485" y="203" width="310.5" height="28" rx="3" fill="#1B8A7F"/>
+<rect x="795.5" y="203" width="29.5" height="28" rx="3" fill="#B23030"/>
+<text x="640.3" y="220" font-size="8.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">V2 sain : 411 (91,3 %)</text>
+<text x="810.3" y="220" font-size="6.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">39</text>
+<text x="485" y="244" font-size="7.7" fill="#4A5A6A">Latence client moy. : V2 = 13,5 ms (p95 20,7)  |  V3 = 1 515,6 ms (p95 1 528,3)</text>
+<rect x="485" y="254" width="340" height="20" rx="3" fill="#EAF6EF" stroke="#237A4B" stroke-width="0.8"/>
+<text x="655.0" y="267" font-size="7.5" font-weight="bold" fill="#237A4B" text-anchor="middle">Post-abort : 10/10 requêtes HTTP 200 sur V2 en 4,8 – 19,3 ms (canary weight = 0)</text>
+</svg>

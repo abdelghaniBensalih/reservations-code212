@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 276" width="860" height="276" font-family="Liberation Sans, DejaVu Sans, sans-serif">
+<title>Flux de bout en bout attendu V1 -&gt; V2 -&gt; V3</title>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A5A6A"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6B9E"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#237A4B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B23030"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E14"/>
+  </marker>
+</defs>
+<rect width="860" height="276" fill="#FFFFFF"/>
+
+<text x="20" y="24" font-size="13.5" font-weight="bold" fill="#16324F">Flux de livraison attendu — Traçabilité V1 → V2 → V3 → Product Label</text>
+<text x="20" y="39" font-size="8.8" fill="#6E7F91">Comparaison entre le cycle cible décrit pour Code 212 et le niveau de preuve réellement présent dans le dépôt</text>
+<rect x="18" y="60" width="126" height="128" rx="6" fill="#F5F7FA" stroke="#B23030" stroke-width="1.3"/>
+<rect x="18" y="60" width="126" height="24" rx="5" fill="#B23030"/>
+<rect x="18" y="74" width="126" height="10" fill="#B23030"/>
+<text x="81.0" y="75.5" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1. V1 soumise</text>
+<text x="81.0" y="102" font-size="8.4" fill="#16324F" text-anchor="middle">Commit SHA V1</text>
+<text x="81.0" y="115" font-size="8.4" fill="#16324F" text-anchor="middle">Build CI en échec</text>
+<text x="81.0" y="128" font-size="8.4" fill="#16324F" text-anchor="middle">(erreur SQL / Pact)</text>
+<rect x="30" y="141" width="102" height="17" rx="3" fill="#FFFFFF" stroke="#B23030" stroke-width="0.9"/>
+<text x="81.0" y="152.8" font-size="7.8" font-weight="bold" fill="#B23030" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace">TO_FIX</text>
+<rect x="28" y="164" width="106" height="16" rx="8" fill="#B86E14" fill-opacity="0.14" stroke="#B86E14" stroke-width="0.8"/>
+<text x="81.0" y="174.8" font-size="7.2" font-weight="bold" fill="#B86E14" text-anchor="middle">Local/CI config.</text>
+<line x1="145" y1="124.0" x2="156" y2="124.0" stroke="#4A5A6A" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="157" y="60" width="126" height="128" rx="6" fill="#F5F7FA" stroke="#2E6B9E" stroke-width="1.3"/>
+<rect x="157" y="60" width="126" height="24" rx="5" fill="#2E6B9E"/>
+<rect x="157" y="74" width="126" height="10" fill="#2E6B9E"/>
+<text x="220.0" y="75.5" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2. V2 corrigée</text>
+<text x="220.0" y="102" font-size="8.4" fill="#16324F" text-anchor="middle">Nouveau SHA V2</text>
+<text x="220.0" y="115" font-size="8.4" fill="#16324F" text-anchor="middle">Tests + Pact OK</text>
+<text x="220.0" y="128" font-size="8.4" fill="#16324F" text-anchor="middle">SBOM + image</text>
+<rect x="169" y="141" width="102" height="17" rx="3" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="0.9"/>
+<text x="220.0" y="152.8" font-size="7.8" font-weight="bold" fill="#2E6B9E" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace">VERIFIED</text>
+<rect x="167" y="164" width="106" height="16" rx="8" fill="#2E6B9E" fill-opacity="0.14" stroke="#2E6B9E" stroke-width="0.8"/>
+<text x="220.0" y="174.8" font-size="7.2" font-weight="bold" fill="#2E6B9E" text-anchor="middle">Local (16/16 OK)</text>
+<line x1="284" y1="124.0" x2="295" y2="124.0" stroke="#4A5A6A" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="296" y="60" width="126" height="128" rx="6" fill="#F5F7FA" stroke="#1B8A7F" stroke-width="1.3"/>
+<rect x="296" y="60" width="126" height="24" rx="5" fill="#1B8A7F"/>
+<rect x="296" y="74" width="126" height="10" fill="#1B8A7F"/>
+<text x="359.0" y="75.5" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3. Approbation V2</text>
+<text x="359.0" y="102" font-size="8.4" fill="#16324F" text-anchor="middle">Digest @sha256</text>
+<text x="359.0" y="115" font-size="8.4" fill="#16324F" text-anchor="middle">provenance.json</text>
+<text x="359.0" y="128" font-size="8.4" fill="#16324F" text-anchor="middle">Refus si altéré</text>
+<rect x="308" y="141" width="102" height="17" rx="3" fill="#FFFFFF" stroke="#1B8A7F" stroke-width="0.9"/>
+<text x="359.0" y="152.8" font-size="7.8" font-weight="bold" fill="#1B8A7F" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace">APPROVED</text>
+<rect x="306" y="164" width="106" height="16" rx="8" fill="#B86E14" fill-opacity="0.14" stroke="#B86E14" stroke-width="0.8"/>
+<text x="359.0" y="174.8" font-size="7.2" font-weight="bold" fill="#B86E14" text-anchor="middle">Simulé (Jenkins)</text>
+<line x1="423" y1="124.0" x2="434" y2="124.0" stroke="#4A5A6A" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="435" y="60" width="126" height="128" rx="6" fill="#F5F7FA" stroke="#237A4B" stroke-width="1.3"/>
+<rect x="435" y="60" width="126" height="24" rx="5" fill="#237A4B"/>
+<rect x="435" y="74" width="126" height="10" fill="#237A4B"/>
+<text x="498.0" y="75.5" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4. Recette V2</text>
+<text x="498.0" y="102" font-size="8.4" fill="#16324F" text-anchor="middle">Rollout rev 1</text>
+<text x="498.0" y="115" font-size="8.4" fill="#16324F" text-anchor="middle">/health 200 OK</text>
+<text x="498.0" y="128" font-size="8.4" fill="#16324F" text-anchor="middle">V2 stable 100%</text>
+<rect x="447" y="141" width="102" height="17" rx="3" fill="#FFFFFF" stroke="#237A4B" stroke-width="0.9"/>
+<text x="498.0" y="152.8" font-size="7.8" font-weight="bold" fill="#237A4B" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace">READY</text>
+<rect x="445" y="164" width="106" height="16" rx="8" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="498.0" y="174.8" font-size="7.2" font-weight="bold" fill="#237A4B" text-anchor="middle">Réel (K8s)</text>
+<line x1="562" y1="124.0" x2="573" y2="124.0" stroke="#4A5A6A" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="574" y="60" width="126" height="128" rx="6" fill="#F5F7FA" stroke="#B23030" stroke-width="1.3"/>
+<rect x="574" y="60" width="126" height="24" rx="5" fill="#B23030"/>
+<rect x="574" y="74" width="126" height="10" fill="#B23030"/>
+<text x="637.0" y="75.5" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5. V3 dégradée</text>
+<text x="637.0" y="102" font-size="8.4" fill="#16324F" text-anchor="middle">Latence 1 502 ms</text>
+<text x="637.0" y="115" font-size="8.4" fill="#16324F" text-anchor="middle">&gt; seuil 500 ms</text>
+<text x="637.0" y="128" font-size="8.4" fill="#16324F" text-anchor="middle">Abort canary → 0%</text>
+<rect x="586" y="141" width="102" height="17" rx="3" fill="#FFFFFF" stroke="#B23030" stroke-width="0.9"/>
+<text x="637.0" y="152.8" font-size="7.8" font-weight="bold" fill="#B23030" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace">DEPLOY_FAILED</text>
+<rect x="584" y="164" width="106" height="16" rx="8" fill="#237A4B" fill-opacity="0.14" stroke="#237A4B" stroke-width="0.8"/>
+<text x="637.0" y="174.8" font-size="7.2" font-weight="bold" fill="#237A4B" text-anchor="middle">Réel (K8s)</text>
+<line x1="701" y1="124.0" x2="712" y2="124.0" stroke="#4A5A6A" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="713" y="60" width="126" height="128" rx="6" fill="#F5F7FA" stroke="#16324F" stroke-width="1.3"/>
+<rect x="713" y="60" width="126" height="24" rx="5" fill="#16324F"/>
+<rect x="713" y="74" width="126" height="10" fill="#16324F"/>
+<text x="776.0" y="75.5" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6. Product Label</text>
+<text x="776.0" y="102" font-size="8.4" fill="#16324F" text-anchor="middle">Label lié à V2</text>
+<text x="776.0" y="115" font-size="8.4" fill="#16324F" text-anchor="middle">SHA + digest</text>
+<text x="776.0" y="128" font-size="8.4" fill="#16324F" text-anchor="middle">(non attribué V3)</text>
+<rect x="725" y="141" width="102" height="17" rx="3" fill="#FFFFFF" stroke="#16324F" stroke-width="0.9"/>
+<text x="776.0" y="152.8" font-size="7.8" font-weight="bold" fill="#16324F" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace">PRODUCT LABEL</text>
+<rect x="723" y="164" width="106" height="16" rx="8" fill="#B23030" fill-opacity="0.14" stroke="#B23030" stroke-width="0.8"/>
+<text x="776.0" y="174.8" font-size="7.2" font-weight="bold" fill="#B23030" text-anchor="middle">Non vérifié E2E</text>
+<rect x="18" y="204" width="824" height="56" rx="5" fill="#FDF3F2" stroke="#B23030" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="30" y="221" font-size="9.0" font-weight="bold" fill="#B23030">Rupture de traçabilité de bout en bout constatée :</text>
+<text x="30" y="236" font-size="8.4" fill="#4A5A6A">Aucun build Jenkins archivé, aucun Application Argo CD synchronisé (items: []) et aucune annotation commitSha / buildNumber sur les objets Kubernetes.</text>
+<text x="30" y="251" font-size="7.8" fill="#6E7F91">→ Chaque brique technique est validée dans son périmètre, mais la chaîne automatisée continue Git → Jenkins → OCI → Argo CD → Product Label reste à relier.</text>
+</svg>
