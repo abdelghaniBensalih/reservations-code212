@@ -3,14 +3,13 @@
 **PROJET DE CLASSE 02 – INGÉNIERIE LOGICIELLE**  
 **Établissement :** ENSA Marrakech – Génie Informatique  
 **Encadrant :** BOUARIFI Walid  
-**Année universitaire :** `[À compléter — non vérifié dans l'énoncé absent du dépôt]`  
-**Auteurs / Étudiants :** `[Nom Prénom 1 — N° Apogée]`, `[Nom Prénom 2 — N° Apogée]`  
-*(Auteurs Git observés dans l'historique du dépôt : `Abdelghani` et `zakaria tabati` — identités officielles et numéros d'étudiants à compléter avant remise.)*  
+**Année universitaire :** 2026–2027  
+**Auteurs / contributeurs :** Abdelghani Bensalih, Zakariya Tabati et Mohamed Aymane BOUHMOUCH  
 **Dépôt Git :** `reservations-code212` (`https://github.com/abdelghaniBensalih/reservations-code212.git`)  
-**État de référence du dépôt :** commit `f7533445d144a1a29ec15b38923f42f6bd6b9fee` (merge PR #3, Chantier 06)  
-**Date de génération du rapport :** 31 décembre 2026
+**Commit de référence pour l'audit technique :** `f7533445d144a1a29ec15b38923f42f6bd6b9fee` (merge PR #3, Chantier 06)  
+**Date de mise à jour du rapport :** 2 janvier 2027
 
-> **Note de transparence méthodologique.** L'énoncé PDF original du projet ainsi qu'aucune capture d'écran (`.png`/`.jpg`) ne sont présents dans le workspace `reservations-code212`. Ce rapport s'appuie exclusivement sur l'état réel du code source, des manifestes, des rapports de test, des snapshots Kubernetes et des exports présents dans le dépôt. Les preuves visuelles manquantes sont signalées par des encadrés explicites `[CAPTURE REQUISE]` et récapitulées dans [evidence-checklist.md](evidence-checklist.md).
+> **Méthodologie et périmètre des preuves.** Les résultats sont appuyés par les rapports de tests, manifestes, exports et snapshots référencés dans le dépôt. Les captures des sections 3 et 4 documentent des exécutions locales Maven ; elles ne sont pas des captures Jenkins. Les états Argo CD et les analyses de progressive delivery sont présentés à partir des snapshots disponibles, en distinguant les ressources déclarées des opérations réellement observées. L'énoncé officiel du projet n'étant pas disponible dans le workspace, la conformité à sa grille d'évaluation n'a pas pu être vérifiée. Le détail des sources et limites est récapitulé dans [evidence-checklist.md](evidence-checklist.md).
 
 ---
 
@@ -50,8 +49,8 @@ L'objectif est d'établir une chaîne vérifiable reliant :
 
 Le flux de référence suit trois versions :
 
-- **V1** : soumission initiale dont le build échoue (statut `TO_FIX`), démontrant le blocage CI avant toute promotion ;
-- **V2** : soumission corrigée, validée par les tests et le contrat (`VERIFIED`), approuvée via son digest, déployée en recette et déclarée `READY` — **seule version éligible au Product Label** ;
+- **V1** : soumission initiale en échec de validation (statut cible `TO_FIX`). L'échec SQL est observé en local ; le blocage correspondant est configuré dans le pipeline, mais aucun build Jenkins n'est archivé ;
+- **V2** : soumission corrigée et validée localement par les tests et le contrat (`VERIFIED`). Une image identifiée par digest a ensuite atteint `READY` en recette ; le lien vérifié entre ce digest et un build Jenkins/SHA n'est pas disponible ;
 - **V3** : scénario de dégradation contrôlée (latence artificielle de `1 500 ms` sur les routes métier) provoquant l'échec de l'analyse canary, l'abandon automatique du déploiement (`DEPLOY_FAILED`) et la préservation de V2.
 
 ---
@@ -132,10 +131,20 @@ Résultats vérifiés localement dans `target/surefire-reports/` (exécution `mv
 
 **Blocage CI prévu** : dans `Jenkinsfile`, l'étape `Tests et migration PostgreSQL` exécute `mvn -B clean verify` et publie systématiquement les rapports JUnit (`post { always { junit 'target/**/TEST-*.xml' } }`). Comme documenté dans `README.md`, introduire une erreur SQL dans la migration provoque un échec rouge bloquant la suite du pipeline. **Aucun rapport Jenkins rouge ni vert n'est archivé dans le dépôt** : seuls les rapports XML locaux verts existent.
 
-> **[CAPTURE REQUISE — Chantier 01 · Capture 1.1 | Type : Réel (Jenkins)]**  
-> **Build / SHA :** Build Jenkins rouge puis vert sur le commit `d2661b4` (ou commit de démonstration).  
-> **Action :** Introduire temporairement une erreur SQL dans `V1__create_submissions.sql`, lancer le job Jenkins (résultat rouge), puis rétablir la migration et relancer (résultat vert).  
-> **Preuve attendue :** Deux captures côte à côte montrant l'onglet *Stage View* / *Test Result* en échec dans « Tests et migration PostgreSQL » (blocage du pipeline) puis en succès (6/6 `JdbcSubmissionRepositoryTest`, 8/8 `ServiceReservationsTest`), avec numéro de build et cause de l'erreur.
+**Capture disponible — Chantier 01 · Échec local**
+
+![Échec Maven provoqué par une erreur de syntaxe SQL](<screenshots/WhatsApp Image 2027-01-01 at 22.23.14.jpeg>)
+*La migration Flyway échoue avec `SQLState 42601` sur `V1__create_submissions.sql` ; Maven affiche `Tests run: 9, Failures: 0, Errors: 1` puis `BUILD FAILURE`. Cette capture prouve le mécanisme de blocage en exécution locale, mais pas un build Jenkins réel.*
+
+**Captures disponibles — Chantier 01 · Validation locale**
+
+![Flyway réussit et les tests PostgreSQL passent](<screenshots/WhatsApp Image 2027-01-01 at 22.23.14 (3).jpeg>)
+*Dans cette sortie locale, Flyway applique la version `1`, les `6` tests `JdbcSubmissionRepositoryTest` passent et Maven construit le JAR ; le résumé affiché indique `15` tests sans échec. Il s'agit d'une exécution distincte des résultats de référence `16/16` de l'Annexe B.*
+
+![Résultat Maven vert avec build JAR réussi](<screenshots/WhatsApp Image 2027-01-01 at 22.23.14 (1).jpeg>)
+*Extrait d'une exécution locale confirmant la migration Flyway, `14` tests réussis dans cette sortie et `BUILD SUCCESS` dans `17:42 min`. Ce compte provient de cette exécution précise ; les résultats de référence du rapport sont ceux de la suite complète (`16/16` tests Java) récapitulée en Annexe B.*
+
+**Portée de la preuve.** Ces résultats démontrent le comportement de la migration et des tests en exécution locale. Le pipeline Jenkins est décrit dans le dépôt, mais aucune exécution Jenkins n'est archivée ; les captures ci-dessus ne sont donc pas présentées comme des résultats CI.
 
 ---
 
@@ -166,10 +175,12 @@ Pendant `mvn -B clean verify`, `maven-failsafe-plugin` exécute `BuildResultProv
 
 Le contrat Pact bloque la promotion CI dès qu'un fournisseur rompt la structure attendue du résultat de build (par exemple en omettant `commit`, ce qui casserait la traçabilité Git→build). Ce contrôle d'interface est **distinct** du test métier `JdbcSubmissionRepositoryTest.rejectsBuildResultForAnotherCommit`, qui vérifie que même un message syntaxiquement conforme mais portant un **autre SHA** est refusé avant toute mise à jour en base.
 
-> **[CAPTURE REQUISE — Chantier 02 · Capture 2.1 | Type : Réel (Jenkins / Failsafe)]**  
-> **Build / SHA :** Commit `fcda858` (ou HEAD), builds Jenkins avec `SIMULATE_MISSING_COMMIT=true` puis `false`.  
-> **Action :** Lancer `mvn -B -Ppact-missing-commit clean verify` (ou cocher le paramètre Jenkins) puis relancer sans le profil.  
-> **Preuve attendue :** Rapport Pact/Failsafe en échec montrant le champ `commit` manquant et la non-exécution de l'étape `Promotion (simulation)`, puis rapport vert validant `target/pacts/submission-service-build-result-provider.json`.
+**Capture disponible — Chantier 02 · Pact compatible**
+
+![Vérification réussie du fournisseur Pact](<screenshots/WhatsApp Image 2027-01-01 at 22.23.14 (2).jpeg>)
+*Le fournisseur `BuildResultProviderIT` vérifie le contrat avec `1` test exécuté, `0` échec et `0` erreur ; Maven affiche ensuite `BUILD SUCCESS`. Cette capture valide le scénario compatible, en exécution locale/Failsafe.*
+
+**Portée de la preuve.** Le contrat compatible est étayé par le rapport Failsafe et sa capture locale. Le scénario incompatible est décrit par le profil Maven et le code du fournisseur, mais aucun rapport d'exécution correspondant n'est archivé ; il est donc présenté comme un scénario configuré, pas comme un résultat observé.
 
 ---
 
@@ -197,10 +208,7 @@ Dans `Jenkinsfile`, l'étape `Image, SBOM et provenance locale` écrit `target/p
 
 **Scénario de refus (`SIMULATE_DIFFERENT_IMAGE`)** : si le paramètre est coché, `Jenkinsfile` construit une seconde image `code212/reservations:alternate` avec le label `code212.provenance.demo=alternate`, compare son ID Docker à `expectedImageId`, échoue via `error("Refus de promotion : l'image ... ne correspond pas à l'identité attestée.")` et saute l'étape `Promotion (simulation)`. Ce mécanisme constitue une **simulation locale de vérification d'intégrité** (sans signature cryptographique Cosign/SLSA).
 
-> **[CAPTURE REQUISE — Chantier 03 · Capture 3.1 | Type : Simulé (Jenkins / Docker local)]**  
-> **Build / SHA :** Commit `1a1a337` (ou HEAD), builds Jenkins avec `SIMULATE_DIFFERENT_IMAGE=false` puis `true`.  
-> **Action :** Exécuter le pipeline pour archiver `target/bom.json` et `target/provenance.json` (succès), puis relancer avec `SIMULATE_DIFFERENT_IMAGE=true` (refus).  
-> **Preuve attendue :** Contenu de `target/provenance.json` + extrait de `target/bom.json` (9 composants), log Jenkins d'acceptation (`Identité locale vérifiée`) et log de refus (`Refus de promotion : l'image ... ne correspond pas à l'identité attestée.`).
+**État des preuves.** La génération du SBOM est étayée par `target/bom.json` et son empreinte. La provenance et le refus d'une image altérée sont implémentés dans le `Jenkinsfile`, mais `target/provenance.json` et les journaux Jenkins ne sont pas présents dans les artefacts disponibles ; ces deux comportements sont donc décrits comme configurés, non comme des exécutions observées.
 
 ---
 
@@ -226,7 +234,7 @@ Deux manifestes `Application` existent dans le dépôt :
 
 Tous deux activent `syncPolicy.automated` (`prune: true`, `selfHeal: true`) et `CreateNamespace=true`.
 
-> **Constat critique (honnêteté de preuve).** Un manifeste `Application` YAML dans Git **ne prouve pas** qu'Argo CD a synchronisé l'application. Le snapshot réel `chantier-06/data/actual/argocd_applications_raw.json` (issu de `kubectl -n argocd get applications -o json`) retourne une **liste vide (`"items": []`)**. **Aucune synchronisation Argo CD réelle ni aucun historique de révision Argo CD n'ont été démontrés** dans le cluster capturé.
+> **État observé.** Un manifeste `Application` YAML dans Git ne suffit pas à établir que l'application a été synchronisée. Le snapshot `chantier-06/data/actual/argocd_applications_raw.json` (issu de `kubectl -n argocd get applications -o json`) retourne une liste vide (`"items": []`). Aucune synchronisation Argo CD ni aucun historique de révision n'apparaissent dans les données disponibles.
 
 ### 6.3 Procédure de rollback GitOps et preuves disponibles
 
@@ -234,10 +242,7 @@ La procédure documentée dans `docs/chantier-04-gitops.md` recommande `git reve
 
 Dans le cluster réel, la **restauration vers V2** a été observée côté Argo Rollouts (`rollout-rev-3-74d5c4f75d`, `2026-12-30T23:15:09Z` → `23:15:11Z`, image V2 `@sha256:88c73515…`, `1/1 Ready`), mais **pas** via un cycle de synchronisation Argo CD.
 
-> **[CAPTURE REQUISE — Chantier 04 · Capture 4.1 | Type : Réel (Argo CD + kubectl)]**  
-> **Build / SHA :** Commit de déploiement V2 puis commit de `git revert` (non encore présents).  
-> **Action :** Remplacer le placeholder d'image dans `k8s/overlays/recette/kustomization.yaml` par un digest OCI réel, appliquer `argocd/recette-application.yaml`, vérifier le statut `Synced`/`Healthy`, pousser un digest candidat, puis exécuter `git revert`.  
-> **Preuve attendue :** Sortie `argocd app get reservations-recette` (révisions Git, `sync=Synced`, `health=Healthy`), `imageID` réel du pod avant/après rollback, et `GET /health` → `200 ok`.
+**Portée de la preuve.** Les manifestes Kustomize et Argo CD établissent la configuration déclarative. Le snapshot des Applications ne contient aucune ressource (`items: []`) : il n'atteste donc ni synchronisation Argo CD ni rollback GitOps. La restauration V2 citée ci-dessus est observée dans les événements Argo Rollouts, et non dans un cycle Argo CD.
 
 ---
 
@@ -289,10 +294,7 @@ Ainsi, moins de `20` requêtes sur le candidat renvoie un vecteur vide et classe
 
 *Précision factuelle importante :* la documentation `docs/chantier-05-progressive-delivery.md` rapporte que le scénario A a progressé jusqu'à `100 %`, tandis que le snapshot JSON capturé ultérieurement (`k8s_reservations_recette_raw.json`) conserve l'étape `RolloutStepCompleted (setWeight: 50)` et l'`AnalysisRun` réussi à `23:14:08Z`, mais aucun événement `RolloutCompleted` pour la révision 2 avant le reset vers V2 à `23:15:09Z`. Pour cette raison, le chantier 06 classe `rollout-rev-2-7b9ccfcdc8` en `VERIFIED` et non en `READY`.
 
-> **[CAPTURE REQUISE — Chantier 05 · Capture 5.1 | Type : Réel (Cluster Minikube / Prometheus)]**  
-> **Build / SHA :** Digests réels `v2`, `v3-healthy` et `v3-degraded` (`chantier-05/digests.env`).  
-> **Action :** Exécuter `./chantier-05/scripts/verify-scenario.sh` et requêter l'interface Prometheus (`/graph`) sur les deux `AnalysisRuns`.  
-> **Preuve attendue :** Sortie terminal de `kubectl-argo-rollouts status` en état `Degraded`/`RolloutAborted`, annotation `canary-weight: "0"`, graphique Prometheus montrant le pic à ~`1 502 ms` au-dessus du seuil `0,5 s` vs `~1 ms` pour V2/V3 sain, et vérification `10/10` réponses `X-App-Version: v2`.
+**Sources des résultats.** Les mesures et décisions du tableau proviennent des `AnalysisRun` et événements du snapshot Kubernetes réel référencé en Annexe D ; la figure est construite à partir de ces données. Aucune capture de l'interface Prometheus n'est utilisée. Les valeurs rapportées décrivent les analyses et réponses consignées dans le snapshot, sans prétendre fournir une capture de l'interface graphique.
 
 ---
 
@@ -366,10 +368,7 @@ Les mesures ci-dessous portent **exclusivement sur le temps local de `mvn clean 
 4. Rupture de traçabilité entre commits Git et objets Kubernetes (pas d'annotations `commitSha`/`buildNumber`) ;
 5. Taille d'échantillon réduite (`n = 3` paires locales) non généralisable à un runner CI ou un cache froid.
 
-> **[CAPTURE REQUISE — Chantier 06 · Capture 6.1 | Type : Local (terminal / CSV / JSON)]**  
-> **Build / SHA :** Commit `f753344` (ou `89bffd0`).  
-> **Action :** Exécuter `python3 -m unittest discover -s chantier-06/tests -v`, `validate_csv.py` et `calculate_metrics.py` sur `k8s_recette_events.csv` (puis sur le CSV original du professeur dès réception).  
-> **Preuve attendue :** Sortie des 12 tests unitaires verts, export CSV réel affiché, rapport JSON de fréquence `2 READY / 24h` (`leadTime.count = 0`) et comparaison Maven `+4,26 %` — puis capture dédiée sur le CSV original du professeur lorsqu'il sera fourni.
+**Artefacts de vérification.** Les tests sont consignés dans `chantier-06/tests/` et les sorties structurées sont conservées dans `chantier-06/reports/` et `chantier-06/data/actual/`. Le CSV enseignant n'étant pas disponible, la fixture synthétique n'est utilisée que pour valider le calculateur ; ses résultats ne sont pas présentés comme des données du cours.
 
 ---
 
@@ -421,7 +420,7 @@ Ensemble, les chantiers forment une architecture de contrôle par barrières suc
 - Injecter les annotations `code212.uca.ma/commit-sha` et `code212.uca.ma/build-number` dans les manifestes Kustomize/Rollout (et prévoir une migration Flyway `V2__create_delivery_events.sql` pour stocker les horodatages `TIMESTAMPTZ`) afin de rendre le *lead time* DORA calculable automatiquement ;
 - Appliquer et synchroniser réellement l'`Application` Argo CD dans le cluster recette et archiver les captures de rollback via `git revert` ;
 - Ajouter un utilisateur non-root dans les `Dockerfile`s afin d'activer `runAsNonRoot: true` ;
-- Réintégrer le CSV original du professeur et l'ensemble des captures manuelles listées dans `docs/evidence-checklist.md`.
+- Valider le CSV original du professeur lorsqu'il sera disponible et archiver les sorties des outils si les intégrations Jenkins ou Argo CD sont exécutées.
 
 ---
 
