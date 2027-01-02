@@ -1,14 +1,3 @@
-# Rapport final — Code 212 Projets : Du dépôt Git au Product Label
-
-**PROJET DE CLASSE 02 – INGÉNIERIE LOGICIELLE**  
-**Établissement :** ENSA Marrakech – Génie Informatique  
-**Encadrant :** BOUARIFI Walid  
-**Année universitaire :** 2026–2027  
-**Auteurs / contributeurs :** Abdelghani Bensalih, Zakariya Tabati et Mohamed Aymane BOUHMOUCH  
-**Dépôt Git :** `reservations-code212` (`https://github.com/abdelghaniBensalih/reservations-code212.git`)  
-**Commit de référence pour l'audit technique :** `f7533445d144a1a29ec15b38923f42f6bd6b9fee` (merge PR #3, Chantier 06)  
-**Date de mise à jour du rapport :** 2 janvier 2027
-
 > **Méthodologie et périmètre des preuves.** Les résultats sont appuyés par les rapports de tests, manifestes, exports et snapshots référencés dans le dépôt. Les captures des sections 3 et 4 documentent des exécutions locales Maven ; elles ne sont pas des captures Jenkins. Les états Argo CD et les analyses de progressive delivery sont présentés à partir des snapshots disponibles, en distinguant les ressources déclarées des opérations réellement observées. L'énoncé officiel du projet n'étant pas disponible dans le workspace, la conformité à sa grille d'évaluation n'a pas pu être vérifiée. Le détail des sources et limites est récapitulé dans [evidence-checklist.md](evidence-checklist.md).
 
 ---

@@ -28,6 +28,7 @@ Ce registre présente les sources effectivement disponibles pour étayer le rapp
 | 06 | `chantier-06/tests/test_delivery_metrics.py` | Tests Python | Tests unitaires de validation et calcul des métriques |
 | 06 | `chantier-06/data/actual/`, `chantier-06/reports/` | Exports et rapports | Événements Git/Kubernetes, métriques, benchmarks et fixture synthétique séparée |
 | Visuels | `docs/diagrams/*.svg` | Figures du rapport | Architecture, flux, métriques Rollouts, chronologie Kubernetes et benchmark Maven |
+| Mise en page | `docs/rapport-final-code212-cover.html`, `docs/rapport-final-code212.css` | Sources de rendu | Couverture académique et styles d'impression utilisés pour le PDF |
 
 ## 3. Limites d'interprétation
 
@@ -46,3 +47,23 @@ Ce registre présente les sources effectivement disponibles pour étayer le rapp
 - Valider le CSV enseignant original avec `chantier-06/scripts/validate_csv.py --strict` lorsqu'il sera fourni.
 
 Ne pas assimiler une configuration déclarative, une simulation ou une fixture synthétique à une exécution réelle. Lorsqu'une source est absente, la limite doit rester explicitement mentionnée.
+
+## 5. Régénérer le PDF
+
+Depuis `docs/`, produire d'abord le HTML avec Pandoc, puis l'imprimer en PDF avec Chrome headless :
+
+```powershell
+pandoc --from=markdown+raw_html --to=html5 --standalone `
+  --css=rapport-final-code212.css `
+  --include-before-body=rapport-final-code212-cover.html `
+  --resource-path=".;diagrams;screenshots" `
+  --metadata "pagetitle=Rapport final - Code 212 Projets" `
+  --output=rapport-final-code212.html rapport-final-code212.md
+
+$profile = Join-Path $env:TEMP ("code212-pdf-" + [guid]::NewGuid().ToString("N"))
+$htmlUri = ([uri](Resolve-Path .\rapport-final-code212.html).Path).AbsoluteUri
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" `
+  --headless --disable-gpu --no-pdf-header-footer `
+  "--user-data-dir=$profile" `
+  "--print-to-pdf=rapport-final-code212.pdf" $htmlUri
+```
